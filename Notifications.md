@@ -1,0 +1,93 @@
+# Notifications
+
+Open Hedgie has a built-in notification system that surfaces budget alerts, sync reminders, and custom rules. The bell icon in the tab bar shows a badge when there are active notifications.
+
+---
+
+## Badge color
+
+The badge color reflects the **highest-priority** active notification in the queue:
+
+| Color | Urgency |
+|---|---|
+| 🔴 Red | High |
+| 🟡 Amber | Medium |
+| 🟢 Green | Low |
+| 🔵 Blue | Info / Heads up |
+
+---
+
+## Built-in notification types
+
+| Icon | Name | Urgency | When it fires |
+|---|---|---|---|
+| 📅 | Upcoming recurring bill | High | A recurring bill is due within your reminder window (1 or 2 weeks) |
+| 🔴 | Budget warning | Medium | A category has reached 80% or more of its monthly budget |
+| ☁️ | Sync staleness | Low | No cloud sync push in 7+ days with a provider configured |
+| ↓ | Sync prompt | Info | Session opened with no local data and a sync provider is configured |
+| 💾 | Monthly local backup reminder | Info | 1st of the month and data exists — reminder to save a local backup |
+| ✏️ | Logging nudge | Low | Past day 20, budget data exists, but no receipts logged yet this month |
+
+---
+
+## Toggling built-in notifications
+
+Settings → **Notifications** → toggle any type on or off individually.
+
+You can also set your **bill reminder window** — 1 week or 2 weeks before a bill is due.
+
+---
+
+## Dismissing notifications
+
+- Tap **×** on any notification to dismiss it for the current session
+- Tap **Dismiss all** to clear all active notifications
+- Dismissed notifications reappear next session if the triggering condition is still true (except bill notifications, which are dismissed per-month)
+
+---
+
+## Custom notifications
+
+Build your own alert rules based on your spending patterns.
+
+### Creating a rule
+
+Settings → **Notifications** → **Custom notifications** → **+ Add**
+
+Each rule has:
+
+| Setting | Options |
+|---|---|
+| **Label** | Name shown in the notification (e.g. "Leisure over $150") |
+| **Urgency** | Low, Medium, or High |
+| **Join** | **AND** — all conditions must match / **OR** — any condition matches |
+| **Conditions** | Up to 3 conditions |
+
+### Available condition fields
+
+| Field | Operators |
+|---|---|
+| Receipt category | is / is not |
+| Vendor | is / is not / contains |
+| Receipt amount ($) | exceeds / is under |
+| Receipt note | contains |
+| Logged by | is / is not / contains |
+| Month total spent ($) | exceeds / is under |
+| Month total by category ($) | exceeds / is under + category |
+| Receipt count this month | exceeds / is under |
+| Category budget used (%) | exceeds / is under + category |
+| Days since last receipt | exceeds |
+| Expense line amount ($) | exceeds / is under |
+
+### Managing rules
+
+Saved rules appear in the Custom notifications section. Each rule can be:
+- **Toggled on/off** without deleting
+- **Edited** inline
+- **Deleted** with the × button
+
+---
+
+## Notification sort order
+
+Notifications are always sorted by urgency: High → Medium → Low → Info. Within the same urgency level, they appear in the order they were added.

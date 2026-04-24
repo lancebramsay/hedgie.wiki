@@ -1,0 +1,132 @@
+# Cloud Sync
+
+Cloud sync is optional. Without it, all data stays in browser `localStorage` on the current device. With it, you can share data across devices and household members in real time.
+
+---
+
+## Providers
+
+| Provider | Best for | Cost |
+|---|---|---|
+| **JSONBin.io** | Beginners — easiest setup, no technical knowledge required | Free tier |
+| **GitHub Gist** | GitHub users | Free |
+| **Self-hosted** | Homelab / full control over your data | Free (your server) |
+| **Dropbox** | Existing Dropbox users | Free tier |
+
+---
+
+## JSONBin setup
+
+1. Create a free account at [jsonbin.io](https://jsonbin.io)
+2. Click **+ Create Bin**
+3. Initialize the bin content with: `{"_hedgie":true,"version":0}`
+4. Copy the **Bin ID** (shown in the bin URL) and your **Master Key** (in Account → API Keys)
+5. In Open Hedgie: Settings → Cloud sync → select **JSONBin** → paste both values
+6. Tap **Push** to upload your data
+
+---
+
+## GitHub Gist setup
+
+1. Go to [gist.github.com](https://gist.github.com) and create a **private** Gist
+2. Name the file `hedgie.json` — leave the content as `{}`
+3. Copy the **Gist ID** from the URL (the long alphanumeric string after your username)
+4. Generate a Personal Access Token at [github.com/settings/tokens](https://github.com/settings/tokens) with **gist** scope
+5. In Open Hedgie: Settings → Cloud sync → select **GitHub Gist** → paste Gist ID and token
+6. Tap **Push**
+
+---
+
+## Self-hosted setup
+
+The self-hosted server (`server.js` in the repo) expects:
+- **GET** on the configured URL — returns the stored JSON payload
+- **PUT** on the same URL — stores the JSON body
+
+Optional Bearer token authentication is supported.
+
+```bash
+# Install and run
+npm install express
+HEDGIE_TOKEN=your_secret_token node server.js
+```
+
+In Open Hedgie: Settings → Cloud sync → select **Self-hosted** → paste your server URL and token.
+
+---
+
+## Sync operations
+
+| Action | What it does |
+|---|---|
+| **Push** | Sends your local data to the cloud, overwriting what's there |
+| **Pull** | Fetches the cloud version and applies it locally |
+| **Sync** (status bar button) | Smart sync — compares versions and decides automatically |
+
+### How smart sync decides
+
+1. Fetches the cloud payload and compares its version to your last-pulled version
+2. If **cloud is newer** and the budget plan differs → shows the [[conflict resolution modal|Cloud Sync#conflict-resolution]]
+3. If **cloud is newer** and only receipts differ → merges receipts automatically and pushes the merged result
+4. If **local is newer** → pushes local data to cloud
+5. If **equal** → no action needed
+
+---
+
+## Sync safety guards
+
+Open Hedgie has two hard guards that prevent data loss:
+
+### Guard 1 — Empty session never pushes
+
+If local data is blank (no income, no expenses, no receipts), no cloud push is ever triggered — including automatic pushes and preference changes like toggling dark mode. A blank session always pulls from the cloud first.
+
+This prevents a fresh device or a cleared browser from overwriting real cloud data.
+
+### Guard 2 — First sync with local data requires confirmation
+
+If you have real local data but haven't synced in the current session (e.g. after restoring from a backup), Open Hedgie fetches the cloud payload first and shows a dialog:
+
+- **Pull from cloud** — replaces local data with the cloud version
+- **Push to cloud** — overwrites cloud with local data
+
+You choose explicitly. Nothing happens automatically.
+
+---
+
+## Conflict resolution
+
+A conflict occurs when both the local and cloud versions have budget plan changes since the last sync. A modal appears with:
+
+- A summary of both versions (version number, who last edited, when)
+- Receipt counts on each side
+
+**Options:**
+- **Take cloud version** — uses the cloud budget plan; receipts from both sides are merged
+- **Keep my budget** — keeps the local budget plan; receipts from both sides are merged
+
+Receipts are always merged regardless of choice — no receipts are ever lost from either side.
+
+---
+
+## Status bar
+
+The sync status bar at the top of the app shows the current state:
+
+| State | Meaning |
+|---|---|
+| Saved locally | Local-only mode, data exists |
+| No data yet | Local-only mode, no data |
+| Ready · use Push to sync | Provider configured, ready to sync |
+| Syncing… | Sync in progress |
+| Synced to cloud | Last sync successful |
+| Saved locally only — cloud unreachable | Auto-sync failed, data saved locally |
+| Conflict — action required | Manual resolution needed |
+
+---
+
+## HTTPS requirement
+
+HMAC payload signing and AES-GCM encryption both require a **secure context** (`https://` or `localhost`). Syncing from a `file://` URL works but signatures are skipped — the app will warn you if a signed payload is pulled without HTTPS available.
+
+Deploy to **Cloudflare Pages** or **GitHub Pages** for full security at no cost.

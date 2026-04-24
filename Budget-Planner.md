@@ -1,0 +1,88 @@
+# Budget Planner
+
+The Budget planner tab is where you set up your financial plan — income sources, expense lines, and categories. The monthly report and notifications all derive from what you set here.
+
+---
+
+## Income sources
+
+Tap **+ Add source** to add an income entry with a label and monthly amount. Common examples: salary, freelance income, rental income, side income.
+
+All income sources are summed into your **total monthly income**, shown in the flow summary at the top of the planner.
+
+---
+
+## Expense lines
+
+Expense lines are organized by category. Each line has:
+
+| Field | Options |
+|---|---|
+| **Name** | Label for the expense (e.g. "Rent", "Netflix", "Car payment") |
+| **Amount** | The cost |
+| **Frequency** | **Mo** (monthly) or **Yr** (yearly — divided by 12 for the monthly equivalent) |
+| **Priority** | **H** High, **M** Medium, **L** Low |
+
+Tap **+ Add expense** at the bottom of any category section to add a line. Tap **×** to remove one.
+
+Priority affects how the **rainy day buffer** is distributed — higher priority categories receive a larger share of the surplus.
+
+---
+
+## Budget flow summary
+
+A summary bar shows:
+- **Total income** → **Total expenses** → **Surplus / deficit**
+- The bar turns amber when expenses exceed 85% of income, red when over income
+
+---
+
+## Rainy day buffer
+
+Your monthly surplus (income minus all expense lines) is distributed across categories as a reserve, weighted by priority and actual monthly cost. This is a planning guide showing where extra money could go — not a rule enforced by the app.
+
+---
+
+## Managing categories
+
+Tap **Manage categories** to expand the category manager.
+
+### Default categories
+
+The six default categories cannot be removed but their colors are customizable:
+
+- 🏠 Home
+- 🚗 Transportation
+- 🛍 Shopping
+- 🔧 Services
+- 💳 Debts
+- 💰 Savings
+
+### Custom categories
+
+- **+ Add category** — creates a new custom category
+- **Rename** — click the name on any custom category and type directly
+- **Change color** — click the color swatch next to any category
+- **Reorder** — use the ↑↓ arrows
+- **Remove** — click **×** (any receipts in that removed category are moved to Shopping)
+
+### Reset to defaults
+
+The **Reset to defaults** button restores the original six categories and their default colors. Custom categories are removed. Any receipts tagged to a removed custom category are moved to Shopping.
+
+---
+
+## Save and export
+
+| Button | What it does |
+|---|---|
+| **Save local** | Downloads a timestamped `.json` backup file |
+| **Restore local** | Loads any Open Hedgie `.json` backup |
+| **Export CSV** | Downloads your budget plan as a `.csv` file |
+| **Copy for Sheets** | Copies tab-separated data ready to paste into Google Sheets or Excel |
+
+---
+
+## Support Open Hedgie
+
+A **Support Open Hedgie** button appears at the bottom of the planner (and on all three tabs) linking to the Liberapay donation page. Open Hedgie is free and open-source — contributions help sustain continued development.
