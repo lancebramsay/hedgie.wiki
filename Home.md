@@ -5,7 +5,7 @@
 **Live:** [lancebramsay.github.io/hedgie](https://lancebramsay.github.io/hedgie)<br> 
 **Mirror:** [hedgie.pages.dev](https://hedgie.pages.dev)<br>
 **Current stable:** v1.6.1 <br>
-**[GitHub](https://github.com/lancebramsay/hedgie)**
+**GitHub:** [github.com/lancebramsay/hedgie](https://github.com/lancebramsay/hedgie)
 
 ---
 
