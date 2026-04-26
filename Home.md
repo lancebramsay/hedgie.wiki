@@ -1,4 +1,4 @@
-# Open Hedgie
+﻿# Open Hedgie
 
 > A free, open-source household budget planner — no accounts, no subscriptions, no dependencies. One HTML file that works anywhere.
 
