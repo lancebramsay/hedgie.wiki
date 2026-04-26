@@ -6,13 +6,23 @@
 
 Open Hedgie is the stable, free, open-source web edition. It is a complete household budgeting tool and will continue to receive maintenance updates and bug fixes.
 
-Current stable: **v1.5.8**
+Current stable: **v1.7.4**
 
 Feature development on Open Hedgie will continue with a focus on:
 - Stability and performance
 - Sync reliability improvements
 - Notification and reporting enhancements
 - Schema additions that maintain backward compatibility
+
+### Den Preview (opt-in)
+
+Open Hedgie includes an optional **Den Preview** toggle in Settings that enables early Den data features:
+
+- **Financing account tagging** — tag receipts as payments toward a specific loan, credit line, or lease
+- **Savings goals** — create named savings targets with optional amounts
+- **Category types** — assign each category a type: Expense, Savings, or Investment
+
+Category types are live in Open Hedgie today — income remaining only subtracts expense-typed spending, and budget-warning notifications skip savings and investment categories. All Den Preview data is stored and synced in the cloud payload immediately, ready for the native app to read on day one.
 
 ---
 
@@ -36,8 +46,11 @@ Open Hedgie already includes forward-compatible schema fields that Den will popu
 
 | Field | Location | Purpose |
 |---|---|---|
-| `financing[]` | Payload `data` | Array of financing account objects (empty in Open Hedgie) |
+| `financing[]` | Payload `data` | Array of financing account objects (empty until Den Preview is used) |
+| `savingsGoals[]` | Payload `data` | Array of savings goal objects |
+| `category.type` | Category object | Type label: expense, savings, or investment |
 | `category.financing` | Category object | Flags a category as Den-linkable |
+| `receipt.financeId` | Receipt | Links a logged receipt to a financing account |
 | `expense.financeId` | Expense line | Links an expense to a financing account |
 | `recurringBill.financeId` | Recurring bill | Links a recurring payment to a financing account |
 

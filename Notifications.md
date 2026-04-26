@@ -22,7 +22,7 @@ The badge color reflects the **highest-priority** active notification in the que
 | Icon | Name | Urgency | When it fires |
 |---|---|---|---|
 | 📅 | Upcoming recurring bill | High | A recurring bill is due within your reminder window (1 or 2 weeks) |
-| 🔴 | Budget warning | Medium | A category has reached 80% or more of its monthly budget |
+| 🔴 | Budget warning | Medium | A category has reached 80% or more of its monthly budget (expense categories only — savings and investment categories are exempt) |
 | ☁️ | Sync staleness | Low | No cloud sync push in 7+ days with a provider configured |
 | ↓ | Sync prompt | Info | Session opened with no local data and a sync provider is configured |
 | 💾 | Monthly local backup reminder | Info | 1st of the month and data exists — reminder to save a local backup |

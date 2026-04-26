@@ -4,7 +4,7 @@
 
 **Live:** [lancebramsay.github.io/hedgie](https://lancebramsay.github.io/hedgie)<br> 
 **Mirror:** [hedgie.pages.dev](https://hedgie.pages.dev)<br>
-**Current stable:** v1.7.2 <br>
+**Current stable:** v1.7.4 <br>
 **GitHub:** [github.com/lancebramsay/hedgie](https://github.com/lancebramsay/hedgie)
 
 ---
@@ -50,3 +50,17 @@ Three primary tabs, accessible by tapping or swiping left/right:
 | **Budget planner** | Set income, expense lines, categories, and rainy day buffer |
 
 Settings are accessed via the **⚙ gear icon** in the bottom-right corner. Notifications via the **🔔 bell** in the top-right.
+
+---
+
+## Den Preview
+
+An optional **Den Preview** toggle in Settings enables early Den data features that will carry forward to the native Hedgie app:
+
+- **Financing account tagging** — tag receipts as payments towards a loan, credit line, or lease
+- **Savings goals** — create named savings targets with optional target amounts
+- **Category types** — assign each category a type: Expense, Savings, or Investment
+
+All Den Preview data is stored and synced immediately. When the native Hedgie app launches, it will read this data natively without requiring users to retag anything.
+
+Category types also affect Open Hedgie directly: income remaining only subtracts expense-typed spending, and budget-warning notifications skip savings and investment categories.

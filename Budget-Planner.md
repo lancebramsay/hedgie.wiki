@@ -49,7 +49,7 @@ Tap **Manage categories** to expand the category manager.
 
 ### Default categories
 
-The six default categories cannot be removed but their colors are customizable:
+The six default categories cannot be removed but their colors are customizable. Each has a pre-assigned type: Home, Transportation, Shopping, Services, and Debts are **Expense**; Savings is **Savings**.
 
 - 🏠 Home
 - 🚗 Transportation
@@ -63,6 +63,7 @@ The six default categories cannot be removed but their colors are customizable:
 - **+ Add category** — creates a new custom category
 - **Rename** — click the name on any custom category and type directly
 - **Change color** — click the color swatch next to any category
+- **Assign type** — use the type selector (Expense, Savings, Investment) to classify the category; visible when Den Preview is enabled in Settings
 - **Reorder** — use the ↑↓ arrows
 - **Remove** — click **×** (any receipts in that removed category are moved to Shopping)
 
