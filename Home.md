@@ -57,8 +57,7 @@ Settings are accessed via the **⚙ gear icon** in the bottom-right corner. Noti
 
 An optional **Den Preview** toggle in Settings enables early Den data features that will carry forward to the native Hedgie app:
 
-- **Financing account tagging** — tag receipts as payments towards a loan, credit line, or lease
-- **Savings goals** — create named savings targets with optional target amounts
+- **Financing account tagging** — tag receipts as payments towards a loan, credit line, lease, or other.
 - **Category types** — assign each category a type: Expense, Savings, or Investment
 
 All Den Preview data is stored and synced immediately. When the native Hedgie app launches, it will read this data natively without requiring users to retag anything.
