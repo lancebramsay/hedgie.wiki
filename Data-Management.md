@@ -44,7 +44,7 @@ Receipts older than the **prior calendar year** are automatically moved to an ar
 
 Archived receipts:
 - Don't appear in the monthly report
-- Don't count against the active receipt limit (1,000)
+- Don't count against the active receipt limit (2,000)
 - Are visible in the **Hibernation View** historical bars
 - Can be exported from Settings → Data → **Export archived receipts**
 
@@ -54,9 +54,12 @@ Archived receipts:
 
 | Resource | Warning threshold | Hard limit |
 |---|---|---|
-| Active receipts | 800 | 1,000 (auto-archives overflow) |
+| Active receipts | 1,600 | 2,000 (auto-archives overflow) |
 | Vendor memory | 160 | 200 (oldest vendors auto-pruned) |
-| Sync payload | 80 KB warning | 100 KB maximum |
+| Sync payload (JSONBin) | 80 KB | 100 KB |
+| Sync payload (GitHub Gist) | 80 MB | 100 MB |
+| Sync payload (Dropbox) | 1.6 GB | 2 GB |
+| Sync payload (self-hosted) | 80% of configured limit | User-defined |
 
 The **Data health panel** in Settings → Data shows your current payload size, receipt count, and vendor count at a glance.
 
