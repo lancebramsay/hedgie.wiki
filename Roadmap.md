@@ -22,7 +22,7 @@ Open Hedgie includes an optional **Den Preview** toggle in Settings that enables
 - **Savings goals** — create named savings targets with optional amounts
 - **Category types** — assign each category a type: Expense, Savings, or Investment
 
-Category types are live in Open Hedgie today — income remaining only subtracts expense-typed spending, and budget-warning notifications skip savings and investment categories. All Den Preview data is stored and synced in the cloud payload immediately, ready for the native app to read on day one.
+Category types are live in Open Hedgie today — income remaining excludes savings contributions (savings stays liquid) but still counts investment receipts since that money is genuinely unavailable; budget-warning notifications skip savings and investment categories. All Den Preview data is stored and synced in the cloud payload immediately, ready for the native app to read on day one.
 
 ---
 

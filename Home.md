@@ -63,4 +63,4 @@ An optional **Den Preview** toggle in Settings enables early Den data features t
 
 All Den Preview data is stored and synced immediately. When the native Hedgie app launches, it will read this data natively without requiring users to retag anything.
 
-Category types also affect Open Hedgie directly: income remaining only subtracts expense-typed spending, and budget-warning notifications skip savings and investment categories.
+Category types also affect Open Hedgie directly: income remaining excludes savings contributions (savings stays liquid) but still counts investment receipts (CDs, retirement, etc.) since that money is genuinely unavailable; budget-warning notifications skip savings and investment categories.
