@@ -2,8 +2,8 @@
 
 > A free, open-source household budget planner — no accounts, no subscriptions, no dependencies. One HTML file that works anywhere.
 
-**Live:** [lancebramsay.github.io/hedgie](https://lancebramsay.github.io/hedgie)<br> 
-**Mirror:** [hedgie.pages.dev](https://hedgie.pages.dev)<br>
+**Stable:** [hedgie.pages.dev](https://hedgie.pages.dev) — Cloudflare Pages, fully tested releases<br>
+**Pilot:** [lancebramsay.github.io/hedgie](https://lancebramsay.github.io/hedgie) — GitHub Pages, latest updates<br>
 **Current stable:** v1.7.4 <br>
 **GitHub:** [github.com/lancebramsay/hedgie](https://github.com/lancebramsay/hedgie)
 

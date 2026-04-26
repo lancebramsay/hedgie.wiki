@@ -8,7 +8,14 @@ Any modern browser on any device — Chrome, Safari, Firefox, or Brave. No insta
 
 ## Option 1 — Use the hosted version
 
-Open [hedgie.pages.dev](https://hedgie.pages.dev) in your browser. That's it. The app loads instantly and works fully offline after the first visit.
+Open Hedgie is available on two channels:
+
+| Channel | URL | Use when |
+|---|---|---|
+| **Stable** | [hedgie.pages.dev](https://hedgie.pages.dev) | Everyday use — fully tested releases |
+| **Pilot** | [lancebramsay.github.io/hedgie](https://lancebramsay.github.io/hedgie) | You want the latest features before they reach stable |
+
+Both load instantly and work fully offline after the first visit.
 
 ## Option 2 — Download and run locally
 
