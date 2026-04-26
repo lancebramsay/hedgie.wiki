@@ -10,10 +10,10 @@ Four cards at the top of the report:
 
 | Metric | Color coding |
 |---|---|
-| **Logged this month** | Always neutral |
-| **Monthly budget** | Always neutral |
-| **Remaining** | Green when positive, red when over budget |
-| **Budget used %** | Green below 80%, amber at 80–99%, red at 100%+ |
+| **Monthly income** | Always neutral |
+| **Total budgeted** | Always neutral |
+| **Actually spent** | Red when over budget |
+| **Income remaining** | Green when positive, red when over |
 
 ---
 
@@ -65,4 +65,13 @@ A totals row at the bottom of the sparklines shows combined spending across all 
 
 ## Transactions list
 
-Below the category breakdown, all receipts for the selected month are listed in reverse chronological order, showing category dot, vendor, date, note (if any), amount, and the name of who logged it (in multi-user households).
+Below the category breakdown, all receipts for the selected month are listed in reverse chronological order. Each row shows:
+
+- Category color dot
+- Vendor name — with a **↺ recurring** badge if the receipt is a recurring bill
+- Category and date
+- Note (if any)
+- Amount
+- Who logged it (in multi-user households)
+
+Use the **category filter pills** to narrow the list to one category. The item count and running total update to match the active filter.

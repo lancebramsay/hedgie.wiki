@@ -6,12 +6,25 @@ Cloud sync is optional. Without it, all data stays in browser `localStorage` on 
 
 ## Providers
 
-| Provider | Best for | Cost |
-|---|---|---|
-| **JSONBin.io** | Beginners — easiest setup, no technical knowledge required | Free tier |
-| **GitHub Gist** | GitHub users | Free |
-| **Self-hosted** | Homelab / full control over your data | Free (your server) |
-| **Dropbox** | Existing Dropbox users | Free tier |
+| Provider | Payload limit | Best for | Cost |
+|---|---|---|---|
+| **GitHub Gist** | 100 MB | Most users — generous limit, free with GitHub | Free |
+| **JSONBin.io** | 100 KB | Quick start, no GitHub account needed | Free tier |
+| **Dropbox** | 2 GB | Existing Dropbox users | Free tier |
+| **Self-hosted** | User-defined | Homelab / full control over your data | Free (your server) |
+
+The payload limit for the active provider is shown in **Settings → Data** with a progress bar. A warning fires at 80% and an error at 100%.
+
+---
+
+## GitHub Gist setup
+
+1. Go to [gist.github.com](https://gist.github.com) and create a **private** Gist
+2. Name the file `hedgie.json` — leave the content as `{}`
+3. Copy the **Gist ID** from the URL (the long alphanumeric string after your username)
+4. Generate a Personal Access Token at [github.com/settings/tokens](https://github.com/settings/tokens) with **gist** scope
+5. In Open Hedgie: Settings → Cloud sync → select **GitHub Gist** → paste Gist ID and token
+6. Tap **Push**
 
 ---
 
@@ -24,16 +37,7 @@ Cloud sync is optional. Without it, all data stays in browser `localStorage` on 
 5. In Open Hedgie: Settings → Cloud sync → select **JSONBin** → paste both values
 6. Tap **Push** to upload your data
 
----
-
-## GitHub Gist setup
-
-1. Go to [gist.github.com](https://gist.github.com) and create a **private** Gist
-2. Name the file `hedgie.json` — leave the content as `{}`
-3. Copy the **Gist ID** from the URL (the long alphanumeric string after your username)
-4. Generate a Personal Access Token at [github.com/settings/tokens](https://github.com/settings/tokens) with **gist** scope
-5. In Open Hedgie: Settings → Cloud sync → select **GitHub Gist** → paste Gist ID and token
-6. Tap **Push**
+> **Note:** JSONBin has a 100 KB payload limit. A typical household reaches this around 6 months of regular use. GitHub Gist is recommended for long-term use.
 
 ---
 
@@ -52,6 +56,8 @@ HEDGIE_TOKEN=your_secret_token node server.js
 ```
 
 In Open Hedgie: Settings → Cloud sync → select **Self-hosted** → paste your server URL and token.
+
+Set a **payload size limit (KB)** in the provider fields to match your server's configuration. The default is 10 MB (10240 KB). The health panel and warnings use this value.
 
 ---
 

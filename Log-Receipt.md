@@ -75,7 +75,7 @@ Four metric cards appear below the log form:
 
 | Metric | Description |
 |---|---|
-| **Logged this month** | Total amount logged so far this month |
-| **Monthly budget** | Sum of all expense line monthly equivalents |
-| **Remaining** | Budget minus logged — green when positive, red when negative |
-| **Budget used** | Percentage of budget consumed |
+| **Spent [month]** | Total spent for the selected month |
+| **Total budgeted** | Sum of all expense line monthly equivalents |
+| **Budget used** | Percentage of total budget consumed — green below 80%, amber at 80–99%, red at 100%+ |
+| **Income remaining** | Total income minus all non-savings spending — green when positive, red when over |

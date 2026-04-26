@@ -65,19 +65,22 @@ Each rule has:
 
 ### Available condition fields
 
-| Field | Operators |
-|---|---|
-| Receipt category | is / is not |
-| Vendor | is / is not / contains |
-| Receipt amount ($) | exceeds / is under |
-| Receipt note | contains |
-| Logged by | is / is not / contains |
-| Month total spent ($) | exceeds / is under |
-| Month total by category ($) | exceeds / is under + category |
-| Receipt count this month | exceeds / is under |
-| Category budget used (%) | exceeds / is under + category |
-| Days since last receipt | exceeds |
-| Expense line amount ($) | exceeds / is under |
+| Field | Operators | Notes |
+|---|---|---|
+| Receipt category | is / is not | |
+| Vendor | is / is not / contains | |
+| Receipt amount ($) | exceeds / is under | Matches any single receipt |
+| Receipt note | contains | Matches if any receipt has that text in its note |
+| Logged by | is / is not / contains | |
+| Month total spent ($) | exceeds / is under | Sum of all receipts this month |
+| Month total by category ($) | exceeds / is under | Sum for one category + category picker |
+| Receipt count this month | exceeds / is under | |
+| Category budget used (%) | exceeds / is under | Percentage of category budget used + category picker |
+| Days since last receipt | exceeds | |
+| Expense line amount ($) | exceeds / is under | Matches any planned expense line |
+| **Note keyword total ($)** | **exceeds / is under** | **Sum of receipts whose note contains a keyword — enter the keyword and a dollar threshold** |
+
+**Note keyword total** example: keyword `groceries`, exceeds `$500` — fires when the combined total of all receipts with "groceries" in the note field exceeds $500 for the month. Useful for tracking spending tagged by note rather than category.
 
 ### Managing rules
 
