@@ -1,6 +1,6 @@
 # PWA Install
 
-Open Hedgie can be installed to your home screen or desktop as a Progressive Web App (PWA). Once installed it opens in its own window without browser chrome, launches faster, and works fully offline.
+Open Hedgie can be installed to your home screen or desktop as a Progressive Web App (PWA). Once installed it opens in its own window without a browser, launches faster, and works fully offline.
 
 ---
 
