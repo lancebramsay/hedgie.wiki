@@ -4,7 +4,7 @@
 
 **Stable:** [hedgie.pages.dev](https://hedgie.pages.dev) — Cloudflare Pages, fully tested releases<br>
 **Pilot:** [lancebramsay.github.io/hedgie](https://lancebramsay.github.io/hedgie) — GitHub Pages, latest updates<br>
-**Current stable:** v1.7.6 <br>
+**Current stable:** v1.7.7 <br>
 **GitHub:** [github.com/lancebramsay/hedgie](https://github.com/lancebramsay/hedgie)
 
 ---
@@ -28,7 +28,7 @@
 
 ## What is Open Hedgie?
 
-Open Hedgie is the open-source, web-based edition of the Hedgie budgeting tool. It runs entirely from a single `index.html` file — no server, no build step, no dependencies. Data lives in browser `localStorage` with optional cloud sync across household devices.
+Open Hedgie is the open-source, web-based edition of the Hedgie budgeting tool. It runs entirely from a single `index.html` file — no server, no build step, no dependencies. Budget data is held in memory and pushed to your cloud sync provider automatically; without cloud sync, data must be exported as a local backup to survive tab closes.
 
 It is designed to be:
 
