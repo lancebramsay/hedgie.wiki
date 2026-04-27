@@ -1,6 +1,6 @@
 # Cloud Sync
 
-Cloud sync is optional. Without it, all data stays in browser `localStorage` on the current device. With it, you can share data across devices and household members in real time.
+Cloud sync is optional. Without it, budget data lives only in browser memory and is lost when the tab closes (export a local backup to keep it). With cloud sync configured, data is pushed automatically after every change and pulled back on the next open — shared across devices and household members in real time.
 
 ---
 
@@ -20,9 +20,9 @@ The payload limit for the active provider is shown in **Settings → Data** with
 ## GitHub Gist setup
 
 1. Go to [gist.github.com](https://gist.github.com) and create a **private** Gist
-2. Name the file `hedgie.json` — leave the content as `{}`
+2. Name the file `hedgie.json` and set the initial content to: `{"_hedgie":true,"version":0}`
 3. Copy the **Gist ID** from the URL (the long alphanumeric string after your username)
-4. Generate a Personal Access Token at [github.com/settings/tokens](https://github.com/settings/tokens) with **gist** scope
+4. Go to [github.com/settings/tokens](https://github.com/settings/tokens) and generate a **classic** token — fine-grained tokens do not support Gist access. Check the **gist** scope only.
 5. In Open Hedgie: Settings → Cloud sync → select **GitHub Gist** → paste Gist ID and token
 6. Tap **Push**
 
@@ -121,12 +121,12 @@ The sync status bar at the top of the app shows the current state:
 
 | State | Meaning |
 |---|---|
-| Saved locally | Local-only mode, data exists |
+| Not backed up | Local-only mode, data exists in memory — not persisted |
 | No data yet | Local-only mode, no data |
 | Ready · use Push to sync | Provider configured, ready to sync |
 | Syncing… | Sync in progress |
 | Synced to cloud | Last sync successful |
-| Saved locally only — cloud unreachable | Auto-sync failed, data saved locally |
+| Saved locally only — cloud unreachable | Provider configured but auto-sync failed; data only in memory |
 | Conflict — action required | Manual resolution needed |
 
 ---
