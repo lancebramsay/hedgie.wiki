@@ -9,8 +9,8 @@ Cloud sync is optional. Without it, budget data lives only in browser memory and
 | Provider | Payload limit | Best for | Cost |
 |---|---|---|---|
 | **GitHub Gist** | 100 MB | Most users — generous limit, free with GitHub | Free |
-| **JSONBin.io** | 100 KB | Quick start, no GitHub account needed | Free tier |
 | **Dropbox** | 2 GB | Existing Dropbox users | Free tier |
+| **JSONBin.io** | 100 KB | Quick start, no GitHub account needed | Free tier |
 | **Self-hosted** | User-defined | Homelab / full control over your data | Free (your server) |
 
 The payload limit for the active provider is shown in **Settings → Data** with a progress bar. A warning fires at 80% and an error at 100%.
@@ -25,6 +25,22 @@ The payload limit for the active provider is shown in **Settings → Data** with
 4. Go to [github.com/settings/tokens](https://github.com/settings/tokens) and generate a **classic** token — fine-grained tokens do not support Gist access. Check the **gist** scope only.
 5. In Open Hedgie: Settings → Cloud sync → select **GitHub Gist** → paste Gist ID and token
 6. Tap **Push**
+
+---
+
+## Dropbox setup
+
+1. Go to [dropbox.com/developers/apps/create](https://www.dropbox.com/developers/apps/create)
+2. Choose **Scoped access** as the API type and **Full Dropbox** as the access type
+3. Name your app (e.g. "Hedgie") and click **Create app**
+4. Go to the **Permissions** tab and enable `files.content.read` and `files.content.write`, then click **Submit**
+5. Go to the **Settings** tab → scroll to **OAuth 2** → click **Generate** under "Generated access token"
+6. In Open Hedgie: Settings → Cloud sync → select **Dropbox** → paste the token
+7. Tap **Push**
+
+Data is stored as `/hedgie/data.json` in your Dropbox root. 2 GB file limit.
+
+> **Note:** The generated access token does not expire. Store it as you would a password — anyone with the token can read and overwrite your sync data.
 
 ---
 
