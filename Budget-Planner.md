@@ -20,12 +20,35 @@ Expense lines are organized by category. Each line has:
 |---|---|
 | **Name** | Label for the expense (e.g. "Rent", "Netflix", "Car payment") |
 | **Amount** | The cost |
-| **Frequency** | **Mo** (monthly) or **Yr** (yearly — divided by 12 for the monthly equivalent) |
+| **Frequency** | **Mo** (monthly), **Yr** (yearly ÷ 12), or **N** (every N months ÷ N) |
 | **Priority** | **H** High, **M** Medium, **L** Low |
+
+All frequencies are converted to a **monthly equivalent** automatically. Yearly and N-month items show their monthly equivalent in the rightmost column. The budget flow summary, category totals, and Hibernation View all use these monthly equivalents.
+
+### N — custom interval frequency
+
+Selecting **N** reveals a number input below the toggle. Enter the number of months between payments (2–24) — this is the number of months between payments. The monthly equivalent is calculated as amount ÷ N.
+
+> Hover over the **N** button to see a reminder tooltip.
+
+Category cards that contain any non-monthly expense lines display a **· interval items** label next to the category name as a reminder.
 
 Tap **+ Add expense** at the bottom of any category section to add a line. Tap **×** to remove one.
 
 Priority affects how the **rainy day buffer** is distributed — higher priority categories receive a larger share of the surplus.
+
+---
+
+## Recurring bill coverage
+
+Each category card shows a **Recurring bills** summary row below its expense lines whenever any recurring bills (from the Log receipt tab) are assigned to that category. This row compares your actual committed bill spending against your budgeted amount:
+
+| Indicator | Meaning |
+|---|---|
+| **$X/mo ✓** (green) | Total monthly equivalent of recurring bills is within the category budget |
+| **$X/mo · $Y over** (amber) | Recurring bills exceed the category budget by $Y/mo — consider increasing the budget |
+
+The monthly equivalent shown includes all recurring bill types: monthly, yearly (÷ 12), and custom interval (÷ N).
 
 ---
 
