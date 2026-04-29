@@ -21,7 +21,7 @@ The badge color reflects the **highest-priority** active notification in the que
 
 | Icon | Name | Urgency | When it fires |
 |---|---|---|---|
-| 📅 | Upcoming recurring bill | High | A recurring bill is due within your reminder window (1 or 2 weeks) |
+| 📅 | Upcoming recurring bill | High | A recurring bill (monthly, yearly, or custom interval) is due within your reminder window — shows the due date and recommended monthly set-aside |
 | 🔴 | Budget warning | Medium | A category has reached 80% or more of its monthly budget (expense categories only — savings and investment categories are exempt) |
 | ☁️ | Sync staleness | Low | No cloud sync push in 7+ days with a provider configured |
 | ↓ | Sync prompt | Info | Session opened with no local data and a sync provider is configured |
@@ -42,7 +42,7 @@ You can also set your **bill reminder window** — 1 week or 2 weeks before a bi
 
 - Tap **×** on any notification to dismiss it for the current session
 - Tap **Dismiss all** to clear all active notifications
-- Dismissed notifications reappear next session if the triggering condition is still true (except bill notifications, which are dismissed per-month)
+- Dismissed notifications reappear next session if the triggering condition is still true (except bill notifications — monthly bills dismiss per-month, yearly bills dismiss per-year, custom-interval bills dismiss per-occurrence)
 
 ---
 
