@@ -48,9 +48,9 @@ With the NFT ecosystem and community established, the native Hedgie app follows 
 
 - **SwiftUI** — native iOS and macOS app
 - **CloudKit sync** — background sync across Apple devices
-- **Sign in with Apple** — identity layer for IAP and wallet access
+- **Sign in with Apple** — identity layer for App Store authentication and wallet access
 - **iCloud Keychain** — seed phrase backup tied to Apple identity
-- **In-App Purchase** — App Store-compliant Den unlock (NFT ownership used on web; IAP on iOS)
+- **Paid App Store download** — Den features included in the purchase price; NFT ownership used for Den unlock on the web
 
 → [[Native Hedgie]]
 
@@ -63,4 +63,4 @@ With the NFT ecosystem and community established, the native Hedgie app follows 
 | 1 | **Open Hedgie** | Web (any browser) | Free, open-source | Den Preview (partial, free) |
 | 2 | **Open Hedgie + Den** | Web (any browser) | NFT (Ethereum / Arbitrum / Base / Polygon) | Full Den via NFT |
 | 2 | **Community App** | Web | Free to use | — |
-| 3 | **Native Hedgie** | iOS / macOS | App Store IAP | Full Den via IAP |
+| 3 | **Native Hedgie** | iOS / macOS | Paid App Store download | Full Den included |

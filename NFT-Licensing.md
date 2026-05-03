@@ -22,9 +22,9 @@ Den feature unlocking uses a **platform-appropriate approach** on each surface:
 | Platform | Unlock method |
 |---|---|
 | **Open Hedgie** (web) | Ethereum NFT ownership |
-| **Hedgie** (iOS / macOS, App Store) | Apple In-App Purchase |
+| **Hedgie** (iOS / macOS, App Store) | Paid App Store download |
 
-Both unlock the same Den feature set. On iOS, App Store guidelines prohibit NFT-gated functionality — IAP is the only compliant path. On the web, NFT ownership is the primary mechanism.
+Both deliver the same Den feature set. On iOS, Den features are included in the paid download — no separate unlock needed. On the web, NFT ownership is the primary mechanism.
 
 ---
 
@@ -241,7 +241,7 @@ The last row is by design. The MFA-gated seed phrase view exists specifically to
 
 Sign in with Apple and Keychain storage are separate systems used together:
 
-- **Sign in with Apple** — authenticates the user, provides a stable identifier, validates IAP receipts for Den unlock on iOS
+- **Sign in with Apple** — authenticates the user, provides a stable identifier, validates App Store purchase receipts
 - **iCloud Keychain** — stores the seed phrase, scoped to the Sign in with Apple identifier, synced across devices
 
 Neither depends on the other at the infrastructure level, but combining them means wallet recovery requires both Apple ID access and Keychain sync — a meaningful security improvement over Keychain alone.

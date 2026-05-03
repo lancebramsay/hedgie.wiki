@@ -2,7 +2,7 @@
 
 Native Hedgie is the planned iOS and macOS app built with SwiftUI. It is **Phase 3** of the Hedgie roadmap, following the NFT ecosystem and Community App (Phase 2). It ships the full **Den** feature set alongside deeper Apple ecosystem integration and robust identity and wallet management.
 
-Den features are first delivered on the web via NFT unlock in Phase 2. The native app brings the same feature set to iOS and macOS with native Apple infrastructure — CloudKit sync, Sign in with Apple, and App Store In-App Purchase in place of NFT ownership for the App Store-compliant unlock path.
+Den features are first delivered on the web via NFT unlock in Phase 2. The native app brings the same feature set to iOS and macOS with native Apple infrastructure — CloudKit sync, Sign in with Apple, and iCloud Keychain wallet management. Den features are included in the paid App Store download price — no separate unlock needed on iOS.
 
 ---
 
@@ -27,7 +27,7 @@ The native app uses **CloudKit** as its primary sync provider, giving households
 The native app uses **Sign in with Apple** for authentication. This provides a stable, anonymous user identifier tied to the user's Apple account — no email, no password, no separate Hedgie account.
 
 Sign in with Apple serves two roles:
-- Authenticates the user for App Store In-App Purchase (Den unlock on iOS)
+- Authenticates the user for App Store purchase validation and wallet access
 - Scopes the iCloud Keychain item that stores the Ethereum wallet seed phrase
 
 ### Wallet and seed phrase
@@ -95,9 +95,9 @@ Den feature unlocking uses a **platform-appropriate approach** on each surface:
 | Platform | Unlock method |
 |---|---|
 | **Open Hedgie** (web) | Ethereum NFT ownership |
-| **Native Hedgie** (iOS / macOS, App Store) | Apple In-App Purchase |
+| **Native Hedgie** (iOS / macOS, App Store) | Paid App Store download |
 
-Both unlock the same Den feature set. App Store guidelines prohibit NFT-gated functionality on iOS — IAP is the only compliant path there. On the web, NFT ownership is the primary mechanism.
+Both deliver the same Den feature set. On iOS, Den features are included in the paid download — no separate unlock needed. On the web, NFT ownership is the unlock mechanism.
 
 ### Supported networks
 
