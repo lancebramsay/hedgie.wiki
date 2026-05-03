@@ -182,6 +182,63 @@ The sync providers (GitHub Gist, Dropbox, JSONBin, self-hosted) stay exactly as 
 
 ---
 
+## Native app key management (iOS / macOS)
+
+The native Hedgie app uses Apple's identity infrastructure to tie wallet access to the user's Apple account, with the seed phrase as the recoverable root.
+
+### The seed phrase is the root
+
+Rather than storing the raw private key, the app stores the **BIP-39 seed phrase** (12 or 24 words). The private key and wallet address are always derived from it via standard BIP-32/BIP-44 derivation. This means the full wallet can always be reconstructed from the phrase alone, independent of any Apple infrastructure.
+
+### Generate or import
+
+On first launch the user chooses:
+
+- **Generate** — the app creates a fresh seed phrase. Recommended for new users with no existing wallet.
+- **Import** — the user pastes an existing seed phrase from MetaMask or any BIP-39-compatible wallet. This is the path for users who already hold a Hedgie NFT on an existing wallet — the same wallet works across Open Hedgie (web) and the native app without minting again.
+
+### Storage and identity binding
+
+The seed phrase is stored in the **iOS Keychain with iCloud sync enabled**, scoped to the user's **Sign in with Apple** identifier:
+
+- Sign in with Apple establishes identity — the Keychain item is tied to that stable user identifier
+- iCloud Keychain syncs the item across all of the user's Apple devices, end-to-end encrypted
+- A `SecAccessControl` flag requires **Face ID / Touch ID** to read the item — so physical device possession is required even after Keychain sync
+
+The full access chain: **Apple ID proves identity → Keychain item scoped to that identity → biometrics gate the read.**
+
+### Viewing the seed phrase (MFA-gated)
+
+The seed phrase is never displayed by default. To reveal it the user must pass a multi-factor flow:
+
+1. **Re-authenticate with Sign in with Apple** — confirms Apple identity
+2. **Face ID / Touch ID** — confirms physical device possession
+3. **App PIN** (optional, user-configured) — third factor for users who want it
+
+All required factors must pass before the phrase is shown. This mirrors how Apple's own password manager reveals stored credentials.
+
+### Recovery matrix
+
+| Scenario | Recovery path |
+|---|---|
+| New device, Apple ID intact | Sign in with Apple → iCloud Keychain syncs → Face ID → wallet restored automatically |
+| Apple ID lost | Enter seed phrase manually → wallet restored, no Keychain needed |
+| Forgot seed phrase, Apple ID intact | MFA flow → app reveals seed phrase → write it down |
+| Both Apple ID and seed phrase lost | Unrecoverable — inherent to self-custody |
+
+The last row is by design. The MFA-gated seed phrase view exists specifically to prevent the "forgot seed phrase" case from becoming unrecoverable through app design failure rather than user choice.
+
+### Relationship to Sign in with Apple
+
+Sign in with Apple and Keychain storage are separate systems used together:
+
+- **Sign in with Apple** — authenticates the user, provides a stable identifier, validates IAP receipts for Den unlock on iOS
+- **iCloud Keychain** — stores the seed phrase, scoped to the Sign in with Apple identifier, synced across devices
+
+Neither depends on the other at the infrastructure level, but combining them means wallet recovery requires both Apple ID access and Keychain sync — a meaningful security improvement over Keychain alone.
+
+---
+
 ## What this is not
 
 - Not a subscription — the NFT is owned permanently
