@@ -84,10 +84,22 @@ Wallet balances map onto the existing category type system and inform Den planni
 
 **Liquid runway** — stablecoin balances contribute to a household's total liquid position, giving a more complete picture of financial cushion than bank balance alone.
 
+### Sync behaviour
+
+On each sync, the app:
+
+1. Queries live balances from the chain for all tracked assets
+2. Compares them to the most recent stored snapshot
+3. Surfaces a delta summary — "ETH +0.12 · USDC unchanged · $HEDGE +312"
+4. Writes the new snapshot into the sync payload
+
+Snapshots accumulate over time, building a balance history the same way receipts build a spending history. Each snapshot is small — a timestamp plus one entry per tracked asset — so even a year of weekly syncs adds only a few KB to the payload. Old snapshots are pruned by the same auto-prune retention window that applies to archived receipts.
+
+Fiat values from CoinGecko are stored at snapshot time for ETH, creating a rudimentary price history for portfolio tracking. `$HEDGE` stores token quantity only with a null fiat field.
+
 ### What it does not do
 
 - Initiate any transaction or move any funds
-- Store wallet balances in the sync payload — balances are always read live from the chain on load
 - Display a price for `$HEDGE`
 - Access any asset the wallet has not explicitly been queried for
 
@@ -95,8 +107,22 @@ Wallet balances map onto the existing category type system and inform Den planni
 
 | Field | Location | Purpose |
 |---|---|---|
-| `walletAssets[]` | Payload `data` | User-configured list of tracked assets (contract address, label, category type) |
+| `walletTrackedAssets[]` | Payload `data` | User-configured list of tracked assets (contract address, symbol, label, category type) |
+| `walletSnapshots[]` | Payload `data` | Timestamped balance snapshots — one entry per sync; each snapshot contains per-asset balance and fiat value (null for `$HEDGE`) |
 | `cryptoGoals[]` | Payload `data` | Savings goals denominated in crypto (asset, target amount, target date) |
+
+Example snapshot entry:
+
+```json
+{
+  "ts": 1746273600,
+  "assets": [
+    { "symbol": "ETH",   "balance": "0.38", "fiat": 1240.50 },
+    { "symbol": "USDC",  "balance": "500.00", "fiat": 500.00 },
+    { "symbol": "HEDGE", "balance": "847",  "fiat": null }
+  ]
+}
+```
 
 ---
 
