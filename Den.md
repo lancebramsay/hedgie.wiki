@@ -65,3 +65,7 @@ Open Hedgie already includes forward-compatible schema fields that Den will popu
 | `recurringBill.financeId` | Recurring bill | Links a recurring payment to a financing account |
 
 Open Hedgie and the native Hedgie app share sync payloads — a household can have one member on Open Hedgie and another on the native app without data loss or retagging.
+
+---
+
+**→ Next:** [[NFT Licensing]] — NFT licensing & Den unlock

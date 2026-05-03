@@ -96,3 +96,7 @@ Settings → Data → **Danger zone** has three targeted erase options:
 | **Erase everything** | All of the above plus all settings and preferences |
 
 Each button shows a confirmation dialog describing exactly what will be cleared. These actions are not reversible — save a local backup first if you have data you want to keep.
+
+---
+
+**→ Next:** [[Multi-User Households]] — Multi-user households

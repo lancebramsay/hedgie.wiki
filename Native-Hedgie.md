@@ -115,3 +115,7 @@ All four networks share the same NFT contract standard (ERC-721). The Hedgie ver
 ### The collection — Hedgehog Den
 
 Rather than a plain license token, the NFT is a **generative hedgehog collection** — each one unique, each one a Den license. See [[NFT Licensing]] for the full collection design, on-chain SVG architecture, signature color seeding, achievement-based trait evolution, and verification flow.
+
+---
+
+**→ Next:** [[Roadmap]] — Roadmap overview

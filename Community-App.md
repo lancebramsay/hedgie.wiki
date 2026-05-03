@@ -106,3 +106,7 @@ Mint proceeds flow to a multi-sig treasury wallet. The community board's charita
 - Not a DAO — no binding votes, no automatic contract execution from community outcomes
 - Not a financial product — `$HEDGE` is a participation instrument, not an investment
 - Not part of Open Hedgie — the budgeting app remains entirely separate; no Web3 dependencies added to `index.html` beyond the Den unlock flow
+
+---
+
+**→ Next:** [[Native Hedgie]] — Native Hedgie app

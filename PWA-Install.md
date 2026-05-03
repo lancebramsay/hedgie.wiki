@@ -56,3 +56,7 @@ iOS Safari caches PWA content aggressively. If Open Hedgie appears to be showing
 This busts the cache and loads the latest version from the server.
 
 Alternatively, you can open [hedgie.pages.dev](https://hedgie.pages.dev) directly in Safari (not from the home screen icon) and the browser will fetch the latest version normally.
+
+---
+
+**→ Next:** [[Data Management]] — Backing up your data

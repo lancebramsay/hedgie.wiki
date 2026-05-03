@@ -87,3 +87,7 @@ Key derivation: `PBKDF2(sharedSecret, salt='hedgie-aes-v1', iterations=100,000, 
 ## A note on the salt
 
 The PBKDF2 salt (`hedgie-aes-v1`) is hardcoded and public — this is intentional and does not weaken security. A PBKDF2 salt's purpose is to prevent precomputed rainbow table attacks, not to be secret. The actual security comes from the shared secret key, which is never exposed. This is consistent with standard cryptographic practice for application-specific key derivation.
+
+---
+
+**→ Next:** [[Den]] — Den feature set

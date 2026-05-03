@@ -102,3 +102,7 @@ Metric cards appear below the log form:
 ## Receipt notes
 
 Long notes are truncated in the receipt list. Tap the note text to expand it inline and read the full content. Tap again to collapse.
+
+---
+
+**→ Next:** [[Monthly Report]] — Monthly budget report

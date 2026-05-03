@@ -152,3 +152,7 @@ The sync status bar at the top of the app shows the current state:
 HMAC payload signing and AES-GCM encryption both require a **secure context** (`https://` or `localhost`). Syncing from a `file://` URL works but signatures are skipped — the app will warn you if a signed payload is pulled without HTTPS available.
 
 Deploy to **Cloudflare Pages** or **GitHub Pages** for full security at no cost.
+
+---
+
+**→ Next:** [[Log Receipt]] — Logging purchases

@@ -253,3 +253,7 @@ Neither depends on the other at the infrastructure level, but combining them mea
 - Not a subscription — the NFT is owned permanently
 - Not an account — no Hedgie server holds identity data
 - Not a replacement for Open Hedgie — the free, open-source budgeting app remains fully functional without Den features
+
+---
+
+**→ Next:** [[Community App]] — Community app

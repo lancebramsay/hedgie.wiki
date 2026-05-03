@@ -64,3 +64,7 @@ With the NFT ecosystem and community established, the native Hedgie app follows 
 | 2 | **Open Hedgie + Den** | Web (any browser) | NFT (Ethereum / Arbitrum / Base / Polygon) | Full Den via NFT |
 | 2 | **Community App** | Web | Free to use | — |
 | 3 | **Native Hedgie** | iOS / macOS | Paid App Store download | Full Den included |
+
+---
+
+**→ Back to:** [[Home]]

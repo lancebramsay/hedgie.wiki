@@ -76,3 +76,7 @@ Below the category breakdown, all receipts for the selected month are listed in 
 - Who logged it (in multi-user households)
 
 Use the **category filter pills** to narrow the list to one category. The item count and running total update to match the active filter.
+
+---
+
+**→ Next:** [[Notifications]] — Custom notifications

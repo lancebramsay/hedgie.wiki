@@ -68,3 +68,7 @@ Unlike the budget plan, receipts are **never overwritten** — they are always m
 - **Use distinct display names** — "Lance" and "Partner" works better than "User1" and "User2" for the monthly breakdown.
 - **Set up encryption** — if privacy matters, enable **Encrypt sync payload** in Settings → Identity. Both members need the same shared key (which they already have). See [[Encryption]].
 - **Keep a local backup** — Open Hedgie reminds you on the 1st of each month. Either member can do this independently.
+
+---
+
+**→ Next:** [[Encryption]] — Payload encryption

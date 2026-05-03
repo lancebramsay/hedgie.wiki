@@ -94,3 +94,7 @@ Saved rules appear in the Custom notifications section. Each rule can be:
 ## Notification sort order
 
 Notifications are always sorted by urgency: High → Medium → Low → Info. Within the same urgency level, they appear in the order they were added.
+
+---
+
+**→ Next:** [[PWA Install]] — Install to home screen

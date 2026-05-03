@@ -69,3 +69,7 @@ A good order for getting set up:
 | Firefox | ✓ Full (no PWA install prompt) |
 
 > Encryption and HMAC signing require HTTPS or `localhost`. Running from a `file://` URL skips payload signing but all other features work normally.
+
+---
+
+**→ Next:** [[Cloud Sync]] — Setting up cloud sync
