@@ -6,7 +6,7 @@
 
 Open Hedgie is the stable, free, open-source web edition. It is a complete household budgeting tool and will continue to receive maintenance updates and bug fixes.
 
-Current stable: **v1.7.5**
+Current stable: **v1.8.4**
 
 Feature development on Open Hedgie will continue with a focus on:
 - Stability and performance
@@ -62,4 +62,7 @@ This means Open Hedgie and Hedgie native will share sync payloads — a househol
 | Product | Platform | Cost | Sync |
 |---|---|---|---|
 | **Open Hedgie** | Web (any browser) | Free, open-source | JSONBin, Gist, self-hosted, Dropbox |
-| **Hedgie** (planned) | iOS / macOS native | Paid (App Store) | CloudKit |
+| **Open Hedgie + Den** | Web (any browser) | NFT unlock (Ethereum) | Same as above |
+| **Hedgie** (planned) | iOS / macOS native | Paid (App Store IAP) | CloudKit |
+
+Den feature unlocking uses platform-appropriate licensing on each surface — see [[NFT-Licensing]] for the full technical direction.

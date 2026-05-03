@@ -1,0 +1,154 @@
+# NFT Licensing — Den Feature Unlock
+
+This page documents the planned approach for unlocking Den features in Open Hedgie using Ethereum NFT ownership as a self-sovereign, account-free license.
+
+---
+
+## Philosophy
+
+Open Hedgie has no accounts, no backend, and no dependencies. The NFT licensing model is chosen specifically because it preserves that philosophy:
+
+- The user holds their own private key — no Hedgie account, no email, no password
+- Proof of ownership is cryptographically verifiable without a Hedgie server in the loop (after initial verification)
+- The NFT is portable, transferable, and permanently owned by the user
+- It differs meaningfully from traditional account-based licensing
+
+---
+
+## Hybrid model
+
+Den feature unlocking uses a **platform-appropriate approach** on each surface:
+
+| Platform | Unlock method |
+|---|---|
+| **Open Hedgie** (web) | Ethereum NFT ownership |
+| **Hedgie** (iOS / macOS, App Store) | Apple In-App Purchase |
+
+Both unlock the same Den feature set. On iOS, App Store guidelines prohibit NFT-gated functionality — IAP is the only compliant path. On the web, NFT ownership is the primary mechanism.
+
+---
+
+## How it works — web
+
+### Initial unlock flow
+
+1. User taps **Unlock Den** in Settings
+2. App prompts wallet connection (MetaMask, WalletConnect, Coinbase Wallet)
+3. App generates a challenge string; user signs it with their wallet private key — proves ownership without exposing the key
+4. Signed message is sent to a lightweight Hedgie verification endpoint
+5. Endpoint queries Ethereum to confirm the wallet holds a Hedgie Den NFT
+6. If valid, endpoint returns a **JWT signed with Hedgie's private key** (long expiry — 1 year)
+7. JWT is stored in `settings.denLicenseToken` and included in the sync payload
+
+### Ongoing verification (offline-capable)
+
+On every app load, the JWT is verified locally against Hedgie's **public key embedded in the HTML** — no network call, works fully offline.
+
+```javascript
+function denUnlocked() {
+  const token = settings.denLicenseToken;
+  if (!token) return false;
+  return verifyJWT(token, HEDGIE_PUBLIC_KEY);
+}
+```
+
+Den UI blocks render `if (!denUnlocked()) return` — instant, no roundtrip.
+
+### What the backend sees
+
+Only a wallet address and a cryptographic signature. No names, no financial data, no sync payload contents.
+
+### Dependencies added to index.html
+
+- Raw `window.ethereum` calls for wallet connection and message signing (~5 KB, no ethers.js bundle required)
+- Hedgie's public key (a few hundred bytes) for JWT verification
+
+---
+
+## The NFT collection — Hedgehog Den
+
+Rather than a plain license token, the NFT is a **generative hedgehog collection** — each one unique, each one a Den license.
+
+### Generative traits
+
+Each hedgehog is assembled from randomized trait layers at mint:
+
+- Spike shape and color
+- Eye style and expression
+- Accessories (tiny spreadsheet, coin, cloud icon, etc.)
+- Background
+- Underbelly color
+
+Rarity tiers emerge naturally from trait combinations.
+
+### Signature color seeding
+
+The user's chosen **Hedgie signature color** (set in Identity settings or at the welcome screen) seeds the hedgehog's color palette at mint — spike color, underbelly, and background all derive from it. Two people who both pick blue get visually similar but not identical hedgehogs (other traits are still randomized). The result is an NFT that genuinely reflects the owner's Hedgie identity.
+
+### On-chain SVG
+
+The smart contract generates the hedgehog SVG directly from stored trait attributes. The token URI returns a complete, self-contained image with no external dependencies — no IPFS, no server. The hedgehog exists as long as Ethereum does.
+
+```solidity
+function tokenURI(uint256 tokenId) public view returns (string memory) {
+    Traits memory t = traits[tokenId];
+    string memory svg = buildHedgehogSVG(t.spikeColor, t.eyeStyle, t.accessory, ...);
+    return string(abi.encodePacked(
+        'data:application/json;base64,',
+        Base64.encode(bytes(buildMetadata(svg, t)))
+    ));
+}
+```
+
+This approach is considered prestigious in the NFT space ("100% on-chain") and aligns directly with Hedgie's self-contained, dependency-free philosophy.
+
+### Achievement-based trait evolution
+
+Non-financial milestones can unlock new accessories or badges over time:
+
+| Milestone | Trait added |
+|---|---|
+| Den early adopter (minted before launch) | Founder badge |
+| 12 consecutive months synced | Gold cloud icon |
+| First local backup | Briefcase accessory |
+| Multi-user household | Pair of eyes (second hedgehog peeking) |
+
+No financial data ever touches the chain — only behavioral achievements verified by the Hedgie backend.
+
+---
+
+## Supply and pricing
+
+The exact supply model is TBD, but a tiered approach is worth considering:
+
+| Tier | Supply | Notes |
+|---|---|---|
+| **Founding Hedgehogs** | Fixed (e.g. 1,000–5,000) | Rarest traits, early-adopter badge, lower mint price |
+| **Open edition** | Unlimited (or large cap) | Standard traits, slightly reduced variance |
+
+Scarcity in the founding collection motivates early minting. An open edition ensures Den remains accessible long-term without a secondary market barrier.
+
+---
+
+## Network — L2 recommended
+
+Deploying on an Ethereum L2 (Base or Polygon) rather than mainnet brings mint gas fees down to cents, making it accessible to non-crypto-native users. L2 tokens are still Ethereum NFTs verifiable by standard tooling.
+
+---
+
+## Infrastructure components
+
+| Component | What it is |
+|---|---|
+| ERC-721 smart contract | Standard NFT with on-chain SVG generation; deployed once |
+| JWT keypair | Generated once; public key embedded in `index.html` |
+| Verification endpoint | ~50 lines of Node.js — verifies wallet + NFT ownership, returns signed JWT; no user data stored |
+| Mint site | External page for minting (separate from Open Hedgie) |
+
+---
+
+## What this is not
+
+- Not a subscription — the NFT is owned permanently
+- Not an account — no Hedgie server holds identity data
+- Not a replacement for Open Hedgie — the free, open-source budgeting app remains fully functional without Den features
