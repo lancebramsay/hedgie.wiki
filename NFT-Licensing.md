@@ -147,6 +147,41 @@ Deploying on an Ethereum L2 (Base or Polygon) rather than mainnet brings mint ga
 
 ---
 
+## Wallet-derived sync encryption
+
+The NFT ownership model opens an upgrade to Hedgie's existing sync encryption that eliminates the manual key-sharing step entirely.
+
+### Current model
+
+Hedgie currently uses a manually generated shared secret for HMAC signing and optional AES-256-GCM encryption. Household members share this key out-of-band (AirDrop, iMessage). It works, but the key distribution step is friction and the key has no cryptographic tie to any identity.
+
+### Wallet-derived model
+
+With a connected wallet, the shared secret can be replaced by a **key derived from a wallet signature**:
+
+1. The app presents a fixed, well-known challenge string (e.g. `"hedgie-sync-v1"`)
+2. The user signs it with their wallet — produces a deterministic signature for that wallet
+3. The signature is hashed to produce the AES encryption key
+4. Any device presenting the same wallet produces the same key — no manual sharing required
+
+For multi-user households where both partners hold NFTs, a shared household key can be derived by signing a common challenge that incorporates both wallet addresses in a canonical order. Both partners independently arrive at the same key without ever transmitting it.
+
+### Why this matters
+
+| | Current model | Wallet-derived model |
+|---|---|---|
+| Key setup | Generate → copy → share via AirDrop | Connect wallet — done |
+| Key storage | Stored in `settings.sharedKey` | Derived on demand, never stored |
+| Multi-user setup | Both members must receive the same key | Both sign the same challenge independently |
+| Key compromise | Must regenerate and redistribute | Requires wallet compromise |
+| Tie to identity | None | Cryptographically tied to NFT-holding wallet |
+
+### What doesn't change
+
+The sync providers (GitHub Gist, Dropbox, JSONBin, self-hosted) stay exactly as they are. The payload format doesn't change. The only difference is where the encryption key comes from. Users without a wallet continue to use the existing manual key model.
+
+---
+
 ## What this is not
 
 - Not a subscription — the NFT is owned permanently
