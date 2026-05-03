@@ -26,7 +26,7 @@ Stake your Hedgehog Den NFT to earn `$HEDGE` — the community participation tok
 
 **Non-custodial staking** — the NFT stays in your wallet. The staking contract registers ownership and verifies it on-chain when distributing rewards. Your hedgehog remains visible in your wallet, listed on OpenSea if you choose, and continues to count for Den feature unlock on Open Hedgie.
 
-**`$HEDGE` token** — an ERC-20 token earned at a configurable emission rate per staked NFT. The longer you stake, the more you accumulate. `$HEDGE` is a participation instrument, not a financial return instrument — it determines the weight of your signal in the community board.
+**`$HEDGE` token** — a chain-native ERC-20 token deployed independently on each of the four supported networks. Staking your NFT on Base earns Base `$HEDGE`; staking on Arbitrum earns Arbitrum `$HEDGE`. Tokens stay on the chain where they were earned — no bridging required. The longer you stake, the more you accumulate. `$HEDGE` is a participation instrument, not a financial return instrument — it determines the weight of your signal in the community board.
 
 **Staking dashboard** — shows current stake status, accumulated `$HEDGE`, emission rate, and estimated time to meaningful signal thresholds.
 
@@ -57,6 +57,14 @@ Signal weight is determined by community standing:
 
 All three stack. A long-term staker with accumulated tokens carries more signal weight than a brand new holder — but every NFT holder has a voice. Topics are visible to anyone; participation requires an NFT.
 
+Signal weight is aggregated across all four chains. A user with staked NFTs on multiple chains accumulates weight from each.
+
+Community signals also display a **per-chain breakdown**, color-coded by network:
+
+> 1,486 total signal — 124 Ethereum · 847 Base · 312 Arbitrum · 203 Polygon
+
+This makes each chain's community visible within the platform rather than flattening everything into a single anonymous number.
+
 #### Topic format
 
 Topics are open-ended rather than pass/fail. A topic can be:
@@ -75,19 +83,23 @@ The Community App is a separate web application — a standard React/Next.js fro
 
 ### Smart contracts
 
-| Contract | Purpose |
-|---|---|
-| ERC-721 (Hedgehog Den) | The NFT collection — deployed on Ethereum, Arbitrum, Base, and Polygon |
-| ERC-20 (`$HEDGE`) | Governance participation token — earned by staking |
-| Staking registry | Non-custodial staking — registers ownership, distributes `$HEDGE` rewards |
+Identical contracts are deployed independently on all four networks — no canonical chain, no cross-chain messaging required.
 
-### Governance chain
+| Contract | Deployed on | Purpose |
+|---|---|---|
+| ERC-721 (Hedgehog Den) | Ethereum, Arbitrum, Base, Polygon | NFT collection with on-chain SVG and chain badge |
+| ERC-20 (`$HEDGE`) | Ethereum, Arbitrum, Base, Polygon | Chain-native participation token — tokens stay on their origin chain |
+| Staking registry | Ethereum, Arbitrum, Base, Polygon | Non-custodial staking — registers ownership, distributes chain-native `$HEDGE` |
 
-Staking and `$HEDGE` token activity is anchored to a single **canonical governance chain** — Arbitrum is the leading candidate (low gas, mature EVM tooling, strong ecosystem). NFT ownership on all four chains (Ethereum, Arbitrum, Base, Polygon) is recognised for participation; cross-chain ownership is verified via the same Hedgie verification backend used for Den unlock.
+### Cross-chain participation
+
+There is no canonical governance chain. Participation in the community board is chain-agnostic — the Hedgie backend queries NFT ownership and `$HEDGE` balances across all four chains and aggregates them into a single participation weight before any signal is recorded. A user on Base and a user on Ethereum participate identically.
+
+The backend already reads all four chains for Den feature unlock verification. Reading staking registries and `$HEDGE` balances is the same operation extended across all four deployments. No bridges, no cross-chain messaging, no bridge risk.
 
 ### Community board
 
-Topic storage and discussion threads are off-chain — a lightweight backend or decentralised alternative (e.g. Ceramic Network) stores post content. Signal weight is computed on-chain from staking registry and `$HEDGE` balance at time of participation. This keeps gas costs out of everyday community interaction.
+Topic storage and discussion threads are off-chain — a lightweight backend stores post content. Participation weight is computed by the backend from all four chains at signal time. This keeps gas costs entirely out of everyday community interaction.
 
 ### Wallet connection
 

@@ -78,8 +78,22 @@ Each hedgehog is assembled from randomized trait layers at mint:
 - Accessories (tiny spreadsheet, coin, cloud icon, etc.)
 - Background
 - Underbelly color
+- **Chain badge** — a permanent visual marker identifying the network the NFT was minted on
 
 Rarity tiers emerge naturally from trait combinations.
+
+### Chain badge
+
+Each NFT carries a permanent visual badge in its SVG image identifying the chain it was minted on. The badge is encoded as a trait at mint time and cannot change — it is as immutable as the chain itself.
+
+| Chain | Badge |
+|---|---|
+| Ethereum | Ξ diamond mark |
+| Arbitrum | Blue orbit arc |
+| Base | Blue "B" mark |
+| Polygon | Purple diamond |
+
+The chain is also stored as a metadata trait (`"chain": "base"`, `"chain": "ethereum"`, etc.), making it filterable in any NFT marketplace. Two hedgehogs with identical generative traits but minted on different chains are visually and metadata-distinct. It honestly represents where the NFT originated and gives each chain's community a recognisable identity within the collection.
 
 ### Signature color seeding
 
@@ -149,9 +163,10 @@ All four share the same ERC-721 standard. Minting on any one network unlocks Den
 
 | Component | What it is |
 |---|---|
-| ERC-721 smart contract | Standard NFT with on-chain SVG generation; deployed once |
+| ERC-721 smart contract | NFT with on-chain SVG generation and chain badge; identical contract deployed on all four networks |
+| ERC-20 (`$HEDGE`) + staking registry | Chain-native participation token and staking registry; identical contracts deployed on all four networks |
 | JWT keypair | Generated once; public key embedded in `index.html` |
-| Verification endpoint | ~50 lines of Node.js — verifies wallet + NFT ownership, returns signed JWT; no user data stored |
+| Verification endpoint | Queries all four chains for NFT ownership and `$HEDGE` balance; returns signed JWT; no user data stored |
 | Mint site | External page for minting (separate from Open Hedgie) |
 
 ---
