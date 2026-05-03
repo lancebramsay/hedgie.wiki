@@ -50,6 +50,56 @@ All Den Preview data is stored and synced in the cloud payload immediately. When
 
 ---
 
+## Wallet asset tracking
+
+When a wallet is connected for Den unlock, Den can read the wallet's on-chain balances and surface them alongside the household budget — entirely read-only. No transactions, no approvals, no signing beyond what NFT verification already requires.
+
+### Supported assets
+
+| Asset | Type | Display |
+|---|---|---|
+| **ETH** | Native currency | Balance + fiat equivalent via CoinGecko |
+| **USDC** | Stablecoin | Balance + fiat equivalent (pegged to $1.00) |
+| **USDT** | Stablecoin | Balance + fiat equivalent (pegged to $1.00) |
+| **DAI** | Stablecoin | Balance + fiat equivalent (pegged to $1.00) |
+| **`$HEDGE`** | Participation token | Token quantity only — no fiat price attached |
+
+Fiat conversion for ETH uses the **CoinGecko API** (free tier). Stablecoins are displayed at face value. `$HEDGE` is a measure of community participation, not a financial asset — it is shown as a raw balance with no price attached.
+
+Additional ERC-20 tokens can be added by entering a contract address, giving households flexibility to track other holdings relevant to their financial picture.
+
+### Integration with Den features
+
+Wallet balances map onto the existing category type system and inform Den planning features:
+
+| Asset | Category type | How Den uses it |
+|---|---|---|
+| ETH | Investment | Tracked as a portfolio holding; feeds surplus allocation suggestions |
+| USDC / USDT / DAI | Savings | Liquid on-chain savings visible alongside bank-account budget remaining |
+| `$HEDGE` | — | Community standing shown in context; not included in budget calculations |
+
+**Savings goals** — goals can be denominated in crypto. "Hold 0.5 ETH by September" tracks live progress against the wallet balance automatically.
+
+**Surplus allocation** — monthly budget surplus can be tagged for crypto purchases. Den tracks the intention; the user executes the trade independently.
+
+**Liquid runway** — stablecoin balances contribute to a household's total liquid position, giving a more complete picture of financial cushion than bank balance alone.
+
+### What it does not do
+
+- Initiate any transaction or move any funds
+- Store wallet balances in the sync payload — balances are always read live from the chain on load
+- Display a price for `$HEDGE`
+- Access any asset the wallet has not explicitly been queried for
+
+### Schema additions
+
+| Field | Location | Purpose |
+|---|---|---|
+| `walletAssets[]` | Payload `data` | User-configured list of tracked assets (contract address, label, category type) |
+| `cryptoGoals[]` | Payload `data` | Savings goals denominated in crypto (asset, target amount, target date) |
+
+---
+
 ## Schema compatibility
 
 Open Hedgie already includes forward-compatible schema fields that Den will populate:
