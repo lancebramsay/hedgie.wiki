@@ -23,9 +23,9 @@
 | Multi-user households | [[Multi-User Households]] |
 | Payload encryption | [[Encryption]] |
 | Den feature set | [[Den]] |
-| Native Hedgie app | [[Native Hedgie]] |
 | NFT licensing & Den unlock | [[NFT Licensing]] |
 | Community app (marketplace, staking, signals) | [[Community App]] |
+| Native Hedgie app | [[Native Hedgie]] |
 | Roadmap overview | [[Roadmap]] |
 
 ---

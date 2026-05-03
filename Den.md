@@ -2,7 +2,7 @@
 
 Den is the expanded financial planning feature set that extends Open Hedgie's budgeting model into debt management, savings goals, and long-term financial planning.
 
-Den features are available today in Open Hedgie via the **Den Preview** opt-in toggle, and will ship fully in the **native Hedgie app** for iOS and macOS.
+Den features are partially available today in Open Hedgie via the **Den Preview** opt-in toggle. The full feature set unlocks in **Phase 2** via NFT ownership on the web, and ships natively in the **Native Hedgie** app for iOS and macOS in Phase 3.
 
 ---
 

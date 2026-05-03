@@ -1,6 +1,8 @@
 # Native Hedgie
 
-Native Hedgie is the planned iOS and macOS app built with SwiftUI. It ships the full **Den** feature set alongside deeper Apple ecosystem integration, robust identity and wallet management, and NFT-based Den feature unlocking on the web.
+Native Hedgie is the planned iOS and macOS app built with SwiftUI. It is **Phase 3** of the Hedgie roadmap, following the NFT ecosystem and Community App (Phase 2). It ships the full **Den** feature set alongside deeper Apple ecosystem integration and robust identity and wallet management.
+
+Den features are first delivered on the web via NFT unlock in Phase 2. The native app brings the same feature set to iOS and macOS with native Apple infrastructure — CloudKit sync, Sign in with Apple, and App Store In-App Purchase in place of NFT ownership for the App Store-compliant unlock path.
 
 ---
 
