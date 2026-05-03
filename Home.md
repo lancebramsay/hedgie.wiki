@@ -23,6 +23,7 @@
 | Multi-user households | [[Multi-User Households]] |
 | Payload encryption | [[Encryption]] |
 | Future plans | [[Roadmap]] |
+| NFT licensing & Den unlock | [[NFT Licensing]] |
 
 ---
 
