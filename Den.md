@@ -126,6 +126,73 @@ Example snapshot entry:
 
 ---
 
+## Stock and investment portfolio tracking
+
+Den can track equity holdings alongside crypto wallet balances, feeding the same snapshot model and Investment category type. The data source differs by platform.
+
+### Native app — FinanceKit
+
+The native Hedgie app uses **FinanceKit** (introduced in iOS 17) to read financial account data synced with the Apple Stocks app and Apple Wallet. The user grants access once — the same permission model as HealthKit — and Den reads actual brokerage holdings, balances, and transaction history from linked accounts automatically. No manual ticker entry, no API key, no third-party dependency.
+
+FinanceKit is a native-only framework and is not available to web apps.
+
+### Web app — manual entry + price API
+
+On Open Hedgie, the user enters ticker symbols and share quantities manually. Den fetches current prices via a stock price API (**Alpha Vantage** or **Finnhub**, both with free tiers) at sync time and stores a fiat value in the snapshot. The snapshot model is identical to crypto tracking — point-in-time price × quantity — so the history and delta comparison work the same way.
+
+### Supported holding types
+
+| Type | Examples | Price source |
+|---|---|---|
+| Equities | Individual stocks | FinanceKit (native) / Alpha Vantage or Finnhub (web) |
+| ETFs | Index funds, sector funds | Same as equities |
+| Mutual funds | Retirement funds, managed funds | Same as equities |
+
+### Integration with Den features
+
+All equity holdings map to the **Investment** category type:
+
+- **Surplus allocation** — monthly budget surplus can be tagged toward a specific holding or investment account; Den tracks the intention, the user executes independently
+- **Savings goals** — goals can be denominated in shares or fiat value ("reach $10,000 in index funds by December")
+- **Portfolio snapshot history** — holdings are captured at each sync, building a timeline of portfolio value over time
+
+### A note on market hours
+
+Stock prices only update during trading sessions. A sync outside market hours stores the most recent closing price. The snapshot timestamp makes clear when the price was captured. Crypto prices (via CoinGecko) update continuously since crypto markets run 24/7.
+
+### Sync behaviour
+
+Portfolio snapshots follow the same pattern as wallet snapshots:
+
+1. Fetch current prices for all tracked holdings (FinanceKit or price API)
+2. Compare to most recent stored snapshot
+3. Surface delta — "AAPL +$42.10 · VTI +$18.30 since last sync"
+4. Write new snapshot to payload
+
+FinanceKit data and manually entered holdings are merged into a single snapshot so the sync payload stays unified regardless of platform.
+
+### Schema additions
+
+| Field | Location | Purpose |
+|---|---|---|
+| `portfolioHoldings[]` | Payload `data` | User-configured or FinanceKit-sourced list of tracked holdings (ticker, quantity, label, account) |
+| `portfolioSnapshots[]` | Payload `data` | Timestamped portfolio value snapshots — one entry per sync; each contains per-holding price and fiat value |
+| `investmentGoals[]` | Payload `data` | Savings/investment goals denominated in fiat or shares (ticker, target value, target date) |
+
+Example snapshot entry:
+
+```json
+{
+  "ts": 1746273600,
+  "holdings": [
+    { "ticker": "AAPL", "shares": 10, "price": 189.50, "fiat": 1895.00 },
+    { "ticker": "VTI",  "shares": 5,  "price": 268.20, "fiat": 1341.00 }
+  ]
+}
+```
+
+---
+
 ## Schema compatibility
 
 Open Hedgie already includes forward-compatible schema fields that Den will populate:
