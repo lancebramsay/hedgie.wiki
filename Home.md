@@ -25,6 +25,7 @@
 | Den feature set | [[Den]] |
 | Native Hedgie app | [[Native Hedgie]] |
 | NFT licensing & Den unlock | [[NFT Licensing]] |
+| Community app (marketplace, staking, signals) | [[Community App]] |
 | Roadmap overview | [[Roadmap]] |
 
 ---

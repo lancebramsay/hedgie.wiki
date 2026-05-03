@@ -42,6 +42,14 @@ Den feature unlocking on Open Hedgie (web) uses Ethereum NFT ownership — a sel
 
 ---
 
+## Community app (planned)
+
+A separate web application serving as the hub for the Hedgehog Den NFT ecosystem — NFT marketplace (swap or sell), staking hub (stake NFTs to earn `$HEDGE` participation tokens), and a non-binding community signal board for charitable giving, development fund signals, open polls, and a budgeter's idea exchange.
+
+→ [[Community App]]
+
+---
+
 ## Product summary
 
 | Product | Platform | Cost | Sync |
