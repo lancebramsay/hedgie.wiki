@@ -38,6 +38,14 @@ Every receipt is stamped with the **display name** of the person who logged it. 
 
 Each household member should use a distinct display name. Names can be changed anytime in Settings → Identity — the change only affects future receipts.
 
+### Signature color
+
+Each user's label appears in a color. You can choose your own color in:
+- **Settings → Identity** — tap the color swatch next to your name
+- **Welcome screen** — a color picker appears when first setting up the app
+
+If no color is set, Open Hedgie assigns one automatically from a palette.
+
 ---
 
 ## Shared budget plan

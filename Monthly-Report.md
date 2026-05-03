@@ -6,7 +6,7 @@ The Monthly report tab shows how your actual spending compares to your budget pl
 
 ## Summary metrics
 
-Four cards at the top of the report:
+Cards at the top of the report:
 
 | Metric | Color coding |
 |---|---|
@@ -14,6 +14,7 @@ Four cards at the top of the report:
 | **Total budgeted** | Always neutral |
 | **Actually spent** | Red when over budget |
 | **Income remaining** | Green when positive, red when over |
+| **Bill set-aside** | Total monthly provision needed for all non-monthly planner expenses marked "Set aside monthly" — green when income remaining ≥ 120% of the set-aside total, amber at 100–120%, red below 100% |
 
 ---
 

@@ -37,6 +37,10 @@ Tap **+ Add expense** at the bottom of any category section to add a line. Tap *
 
 Priority affects how the **rainy day buffer** is distributed — higher priority categories receive a larger share of the surplus.
 
+### Set aside monthly
+
+Yearly and custom-interval expense lines show a **Set aside monthly towards this expense** checkbox. When checked, the line is included in the **Bill set-aside** total — the amount you need to put aside each month so the lump sum is ready when the bill comes due. Uncheck it for expenses that are billed in installments (e.g. a car payment already billed monthly) so they aren't double-counted.
+
 ---
 
 ## Recurring bill coverage

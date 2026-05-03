@@ -29,10 +29,10 @@ The file is self-contained. You can save it anywhere — your desktop, a USB dri
 
 ## First run
 
-When you open Open Hedgie for the first time, a welcome screen appears asking for your **display name**. This is used to stamp your receipts and sync activity so household members know who made each change.
+When you open Open Hedgie for the first time, a welcome screen appears asking for your **display name** and letting you pick a **signature color**. The display name stamps your receipts so household members know who logged what; the color appears next to your name on every receipt row.
 
-- Keep it short — a first name is ideal
-- It can be changed later in Settings → Identity
+- Keep the name short — a first name is ideal
+- Both can be changed later in Settings → Identity
 
 After entering your name, tap **Get started** to enter the app.
 

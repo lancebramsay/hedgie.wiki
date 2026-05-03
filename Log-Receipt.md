@@ -77,6 +77,8 @@ Tap the **✏️ pencil button** on any receipt row to expand an inline edit for
 - **Yearly** — month and day selectors; saving updates the annual due date
 - **Custom** — interval field (months between payments); saving updates the cadence
 
+If Den Preview is enabled, a **Payment Towards** field also appears on recurring receipt edits — changing it updates the bill template so all future auto-logged receipts carry the same financing tag.
+
 A purple info banner shows the bill type and the recommended monthly set-aside (amount ÷ interval).
 
 **Delete recurring bill** — visible only on recurring receipt rows. Removes the bill template so it stops auto-logging in future periods. Existing past receipts are kept and just lose the recurring badge.
@@ -93,4 +95,10 @@ Metric cards appear below the log form:
 | **Total budgeted** | Sum of all expense line monthly equivalents |
 | **Budget used** | Percentage of total budget consumed — green below 80%, amber at 80–99%, red at 100%+ |
 | **Income remaining** | Total income minus all non-savings spending — green when positive, red when over |
-| **Bill set-aside** | Monthly provision needed across all non-monthly recurring bills (yearly + custom interval combined) — only shown when such bills exist |
+| **Bill set-aside** | Monthly provision needed across all non-monthly planner expenses marked "Set aside monthly" — green when income remaining ≥ 120% of the set-aside total, amber at 100–120%, red below 100% |
+
+---
+
+## Receipt notes
+
+Long notes are truncated in the receipt list. Tap the note text to expand it inline and read the full content. Tap again to collapse.
