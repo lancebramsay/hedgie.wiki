@@ -22,8 +22,10 @@
 | Backing up your data | [[Data Management]] |
 | Multi-user households | [[Multi-User Households]] |
 | Payload encryption | [[Encryption]] |
-| Future plans | [[Roadmap]] |
+| Den feature set | [[Den]] |
+| Native Hedgie app | [[Native Hedgie]] |
 | NFT licensing & Den unlock | [[NFT Licensing]] |
+| Roadmap overview | [[Roadmap]] |
 
 ---
 

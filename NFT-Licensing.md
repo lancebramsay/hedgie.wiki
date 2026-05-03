@@ -130,9 +130,18 @@ Scarcity in the founding collection motivates early minting. An open edition ens
 
 ---
 
-## Network — L2 recommended
+## Supported networks
 
-Deploying on an Ethereum L2 (Base or Polygon) rather than mainnet brings mint gas fees down to cents, making it accessible to non-crypto-native users. L2 tokens are still Ethereum NFTs verifiable by standard tooling.
+The Hedgie Den NFT contract is deployed across four networks. Users mint on whichever network suits their preference — the Hedgie verification backend accepts proof of ownership from any of them.
+
+| Network | Type | Gas cost | Notes |
+|---|---|---|---|
+| **Ethereum** | L1 mainnet | Highest | Most decentralized and prestigious; for users already holding ETH |
+| **Arbitrum** | Ethereum L2 | Very low | Full EVM compatibility; strong DeFi ecosystem |
+| **Base** | Ethereum L2 | Very low | Built by Coinbase; accessible onramps for non-crypto-native users |
+| **Polygon** | Ethereum sidechain | Lowest | Widest wallet support; best entry point for first-time NFT buyers |
+
+All four share the same ERC-721 standard. Minting on any one network unlocks Den features on Open Hedgie — no need to mint on multiple chains.
 
 ---
 
