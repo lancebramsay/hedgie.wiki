@@ -36,16 +36,73 @@ Turn consistent under-spending into deliberate wealth building:
 
 ## Den Preview (Open Hedgie — available now)
 
-An optional **Den Preview** toggle in Settings → Den Preview enables early Den data features in Open Hedgie today:
+An optional **Den Preview** toggle in Settings → Den Preview unlocks the full Den tab in Open Hedgie. All Den data is stored and synced in the cloud payload immediately and will be read natively by the Hedgie app — no retagging required.
 
-- **Financing account tagging** — tag receipts as payments toward a specific loan, credit line, or lease; editable on existing receipts and recurring bill templates
-- **Category types** — assign each category a type: Expense, Savings, or Investment; affects income remaining calculation and notification behavior
+### Liabilities
 
-All Den Preview data is stored and synced in the cloud payload immediately. When the native Hedgie app launches, it reads this data natively — no retagging required.
+Track financing accounts (loans, credit lines, leases, and other debt) alongside your budget:
 
-**Category types in Open Hedgie today:**
-- Income remaining excludes savings contributions — savings receipts stay liquid and do not reduce the figure
-- Investment receipts (CDs, retirement, etc.) still count against income remaining — that money is genuinely unavailable
+- **Account details** — original balance, current balance, interest rate, term (months), start date
+- **Payoff estimate** — calculated automatically via amortization formula; simple division for 0% accounts
+- **Budget line link** — connect each account to a planner expense line for cross-reference
+- **Receipt tagging** — tag receipts as payments toward a financing account from the log form
+
+### Portfolio
+
+Track investment positions grouped by type (Stock, ETF, Crypto, Other):
+
+- **Symbol and name** — ticker and display label per position
+- **Units / shares** — quantity held
+- **Cost basis** — total amount paid; used to calculate gain/loss
+- **Current price** — updated manually or via price feed; staleness indicator (△) appears when the price hasn't been refreshed today
+- **Gain/loss** — shown per position and per group (amount and percentage)
+
+### Savings goals
+
+Named savings targets with progress tracking:
+
+- Current saved amount and target amount
+- Progress bar, percentage to goal, and remaining balance
+- Optional link to a budget expense line
+
+### Net worth summary
+
+A donut pie chart at the top of the Den tab summarizes total worth:
+
+| Segment | Source |
+|---|---|
+| Loan equity | Paid-off portion of each liability (original − current balance) |
+| Stocks | Units × current price |
+| ETFs | Units × current price |
+| Crypto | Units × current price |
+| Other | Units × current price |
+| Savings | Sum of current amounts across all savings goals |
+
+Net worth = total assets − total liabilities. Metrics row shows total assets, total liabilities, and net worth.
+
+### Price feed
+
+Fetch live stock and crypto prices without leaving the app. Configure in **Settings → Den Preview → Price Feed**:
+
+| Provider | Asset types | Key required | Rate limit |
+|---|---|---|---|
+| CoinGecko | Crypto only | No | Public API |
+| Finnhub | Stocks + crypto | Yes (free at finnhub.io) | 60 req/min |
+| Twelve Data | Stocks + crypto | Yes (free at twelvedata.com) | 800 req/day |
+| Alpha Vantage | Stocks + crypto | Yes (free at alphavantage.co) | 25 req/day |
+
+When a provider is active, each portfolio position shows a **price ID** field — the CoinGecko coin slug (e.g. `bitcoin`), exchange-prefixed symbol for Finnhub (e.g. `BINANCE:BTCUSDT`), or standard ticker (e.g. `AAPL`) for other providers. Defaults to the position's ticker symbol if left blank.
+
+Click **↺ Refresh prices** in the Portfolio card to fetch all positions at once.
+
+**Security:** API keys are stored in device `localStorage` only. They are never included in cloud sync payloads and are not visible to other household members.
+
+### Category types
+
+Assign each category a type — Expense, Savings, or Investment — to affect budget calculations and notifications:
+
+- **Savings** — receipts in savings categories stay liquid and do not reduce income remaining
+- **Investment** — receipts (CDs, retirement, etc.) still count against income remaining; that money is genuinely unavailable
 - Budget-warning notifications skip savings and investment categories
 
 ---
@@ -136,9 +193,9 @@ The native Hedgie app uses **FinanceKit** (introduced in iOS 17) to read financi
 
 FinanceKit is a native-only framework and is not available to web apps.
 
-### Web app — manual entry + price API
+### Web app — manual entry + price feed
 
-On Open Hedgie, the user enters ticker symbols and share quantities manually. Den fetches current prices via a stock price API (**Alpha Vantage** or **Finnhub**, both with free tiers) at sync time and stores a fiat value in the snapshot. The snapshot model is identical to crypto tracking — point-in-time price × quantity — so the history and delta comparison work the same way.
+On Open Hedgie, the user enters ticker symbols and share quantities manually. Live prices are fetched on demand via the **Price Feed** configured in Settings → Den Preview. Four providers are supported: CoinGecko (crypto, free, no key), Finnhub, Twelve Data, and Alpha Vantage. Prices update the position's `currentPrice` field and stamp `lastPriceUpdate` for staleness tracking. The snapshot model is identical to crypto tracking — point-in-time price × quantity — so history and delta comparison work the same way.
 
 ### Supported holding types
 
@@ -199,7 +256,8 @@ Open Hedgie already includes forward-compatible schema fields that Den will popu
 
 | Field | Location | Purpose |
 |---|---|---|
-| `financing[]` | Payload `data` | Array of financing account objects |
+| `financing[]` | Payload `data` | Array of financing account objects (loan, credit, lease, other) |
+| `investments[]` | Payload `data` | Array of investment positions (stock, ETF, crypto, other) |
 | `savingsGoals[]` | Payload `data` | Array of savings goal objects |
 | `category.type` | Category object | Type label: expense, savings, or investment |
 | `category.financing` | Category object | Flags a category as Den-linkable |

@@ -6,7 +6,7 @@
 
 Open Hedgie is the stable, free, open-source web edition. It is a complete household budgeting tool and will continue to receive maintenance updates and bug fixes.
 
-Current stable: **v1.8.4**
+Current stable: **v1.8.4** | Pilot: **v1.9.0**
 
 Ongoing focus areas:
 - Stability and performance
@@ -14,7 +14,7 @@ Ongoing focus areas:
 - Notification and reporting enhancements
 - Schema additions that maintain backward compatibility
 
-**Den Preview** — an opt-in toggle in Settings enables early Den data features today. All data is stored and synced immediately in the shared schema, ready for future phases to read natively on day one. See [[Den]] for details.
+**Den Preview** — an opt-in toggle in Settings unlocks the full Den tab today: liabilities, investment portfolio, savings goals, a net worth pie chart, and an optional live price feed (CoinGecko, Finnhub, Twelve Data, Alpha Vantage). All data is stored and synced immediately in the shared schema, ready for future phases to read natively on day one. See [[Den]] for details.
 
 ---
 

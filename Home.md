@@ -4,7 +4,7 @@
 
 **Stable:** [hedgie.pages.dev](https://hedgie.pages.dev) — Cloudflare Pages, fully tested releases<br>
 **Pilot:** [lancebramsay.github.io/hedgie](https://lancebramsay.github.io/hedgie) — GitHub Pages, latest updates<br>
-**Current stable:** v1.8.4 <br>
+**Current stable:** v1.8.4 | **Pilot:** v1.9.0<br>
 **GitHub:** [github.com/lancebramsay/hedgie](https://github.com/lancebramsay/hedgie)
 
 ---
@@ -45,13 +45,14 @@ It is designed to be:
 
 ## App structure
 
-Three primary tabs, accessible by tapping or swiping left/right:
+Four primary tabs, accessible by tapping or swiping left/right (Den tab requires Den Preview to be enabled in Settings):
 
 | Tab | Purpose |
 |---|---|
 | **Log receipt** | Log purchases, manage receipts, view this month's activity |
 | **Monthly report** | Budget vs actual breakdown, user attribution, Hibernation View |
 | **Budget planner** | Set income, expense lines, categories, and rainy day buffer |
+| **Den** *(Preview)* | Liabilities, investment portfolio, savings goals, and net worth chart |
 
 Settings are accessed via the **⚙ gear icon** in the bottom-right corner. Notifications via the **🔔 bell** in the top-right.
 
@@ -59,11 +60,15 @@ Settings are accessed via the **⚙ gear icon** in the bottom-right corner. Noti
 
 ## Den Preview
 
-An optional **Den Preview** toggle in Settings enables early Den data features that will carry forward to the native Hedgie app:
+An optional **Den Preview** toggle in Settings unlocks the full **Den tab** for tracking long-term assets and liabilities alongside the monthly budget:
 
-- **Financing account tagging** — tag receipts as payments towards a loan, credit line, lease, or other.
-- **Category types** — assign each category a type: Expense, Savings, or Investment
+- **Liabilities** — loan, credit, lease, and other financing accounts with balance, interest rate, payoff estimate, and budget line linking
+- **Portfolio** — stock, ETF, crypto, and other investment positions with units, cost basis, current price, and gain/loss
+- **Savings goals** — named targets with progress bar, remaining balance, and budget line link
+- **Net worth summary** — donut pie chart breaking down asset classes; total assets, liabilities, and net worth
+- **Live price feed** — optional price API for current stock and crypto prices (CoinGecko, Finnhub, Twelve Data, Alpha Vantage)
+- **Category types** — assign each category as Expense, Savings, or Investment; affects income remaining and notifications
 
-All Den Preview data is stored and synced immediately. When the native Hedgie app launches, it will read this data natively without requiring users to retag anything.
+All Den data is stored and synced immediately in the shared schema. The native Hedgie app will read it natively without requiring users to retag anything.
 
-Category types also affect Open Hedgie directly: income remaining excludes savings contributions (savings stays liquid) but still counts investment receipts (CDs, retirement, etc.) since that money is genuinely unavailable; budget-warning notifications skip savings and investment categories.
+→ [[Den]] for full documentation
