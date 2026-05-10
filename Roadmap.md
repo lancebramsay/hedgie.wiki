@@ -6,7 +6,7 @@
 
 Open Hedgie is the stable, free, open-source web edition. It is a complete household budgeting tool and will continue to receive maintenance updates and bug fixes.
 
-Current stable: **v1.8.4** | Pilot: **v2.1.0**
+Current stable: **v1.8.4** | Pilot: **v2.1.1**
 
 Ongoing focus areas:
 - Stability and performance
