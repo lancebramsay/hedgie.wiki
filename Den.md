@@ -115,9 +115,10 @@ Click **↺ Refresh prices** in the Portfolio card to fetch all positions at onc
 A trading-style line chart showing aggregate portfolio value over time. Appears automatically when at least one stock, ETF, or crypto position is in the portfolio and a price feed is configured.
 
 - **Aggregate view** — all eligible positions are fetched in parallel and summed by date; the chart shows total portfolio value, not individual positions
-- **Range buttons** — 1M, 3M, 6M, 1Y, Since purchase; switching between ranges is instant after the first load — data is filtered client-side from a single cached fetch
-- **Since purchase** — fetches history from the earliest purchase date across all positions; each position contributes $0 to the total before its own purchase date, so the chart reflects when assets actually entered the portfolio. Requires purchase dates to be set on positions; falls back to 1Y if none are set
-- **Caching** — historical data is fetched once per session (or until positions or provider change) covering the maximum window needed; no extra API calls on range switches
+- **Range buttons** — 1D, 1W, 1M, 3M, 6M, 1Y; switching between ranges is instant after the first load — data is filtered client-side from a single cached fetch
+- **Purchase-date-aware** — every range respects each position's purchase date; a position contributes $0 to the aggregate total before the date it was bought, so the chart accurately reflects when each asset entered the portfolio
+- **1D intraday** — the 1D range fetches hourly data (CoinGecko: 5-min intervals; Finnhub: 60-min candles; Twelve Data: 24 hourly bars; Alpha Vantage: intraday for equities, last 2 daily closes for crypto)
+- **Caching** — daily history (1W–1Y) and intraday (1D) are cached separately per session; no extra API calls on range switches; cache invalidates on provider change, symbol/price ID edit, purchase date change, position add/delete, or after Refresh Prices
 - **Auto-reload** — chart refreshes automatically after Refresh Prices completes
 
 ### Category types
