@@ -53,13 +53,15 @@ Track financing accounts (loans, credit lines, leases, and other debt) alongside
 Track investment positions grouped by type (Stock, ETF, Crypto, CD/Savings, Other):
 
 - **Symbol and name** — ticker and display label per position
-- **Units / shares** — quantity held
-- **Cost basis** — total amount paid; used to calculate gain/loss
-- **Purchase date** — optional; used to anchor the Performance chart's Since purchase range
+- **Units / shares** — quantity held (manual supplement; receipt-linked purchases add to this automatically)
+- **Cost basis** — total amount paid (manual supplement; receipt-linked purchases contribute automatically)
+- **Purchase date** — optional; used as the effective start date for performance chart calculations when no receipt dates are available
 - **Current price** — updated manually or via price feed; staleness indicator (△) appears when the price hasn't been refreshed today
-- **Gain/loss** — shown per position and per group (amount and percentage)
+- **Gain/loss** — shown per position and per group (amount and percentage), incorporating all receipt-derived and manually entered values
 
 **CD / Savings type** — enter principal ($), APY (%), and deposit date instead of units and price. Current value is calculated automatically via compound interest (`principal × (1 + apy/100)^years`). CD entries are excluded from gain/loss calculations.
+
+**Receipt-linked purchases** — tag any receipt as a purchase of a portfolio position from the Log Receipt form. The receipt amount automatically contributes to the position's cost basis; the units field on the receipt captures how many shares or tokens were acquired. Linked receipts appear in a **Purchases from receipts** list under the position's detail fields. When receipts are present, the manual units and cost basis fields are labelled "Additional units" and "Additional basis" — they supplement receipt-derived totals rather than replace them. All portfolio values (position card, group header, Net Worth pie, Portfolio Mix pie, metrics row) reflect the combined effective totals.
 
 ### Savings goals
 
@@ -288,6 +290,8 @@ Open Hedgie already includes forward-compatible schema fields that Den will popu
 | `category.type` | Category object | Type label: expense, savings, or investment |
 | `category.financing` | Category object | Flags a category as Den-linkable |
 | `receipt.financeId` | Receipt | Links a logged receipt to a financing account |
+| `receipt.investmentId` | Receipt | Links a logged receipt to a portfolio position (purchase) |
+| `receipt.investmentUnits` | Receipt | Units / shares acquired in the linked portfolio purchase |
 | `expense.financeId` | Expense line | Links a planner expense to a financing account |
 | `recurringBill.financeId` | Recurring bill | Links a recurring payment to a financing account |
 
