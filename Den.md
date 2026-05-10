@@ -43,19 +43,23 @@ An optional **Den Preview** toggle in Settings → Den Preview unlocks the full 
 Track financing accounts (loans, credit lines, leases, and other debt) alongside your budget:
 
 - **Account details** — original balance, current balance, interest rate, term (months), start date
+- **Asset value** — optional field for equity-building accounts (mortgage, auto loan). Enter the current market value of the underlying asset; equity shown in the net worth pie = max(0, asset value − current balance). Leave blank for pure liabilities (student loan, personal loan) — these reduce net worth without adding an offsetting asset
 - **Payoff estimate** — calculated automatically via amortization formula; simple division for 0% accounts
 - **Budget line link** — connect each account to a planner expense line for cross-reference
 - **Receipt tagging** — tag receipts as payments toward a financing account from the log form
 
 ### Portfolio
 
-Track investment positions grouped by type (Stock, ETF, Crypto, Other):
+Track investment positions grouped by type (Stock, ETF, Crypto, CD/Savings, Other):
 
 - **Symbol and name** — ticker and display label per position
 - **Units / shares** — quantity held
 - **Cost basis** — total amount paid; used to calculate gain/loss
+- **Purchase date** — optional; used to anchor the Performance chart's Since purchase range
 - **Current price** — updated manually or via price feed; staleness indicator (△) appears when the price hasn't been refreshed today
 - **Gain/loss** — shown per position and per group (amount and percentage)
+
+**CD / Savings type** — enter principal ($), APY (%), and deposit date instead of units and price. Current value is calculated automatically via compound interest (`principal × (1 + apy/100)^years`). CD entries are excluded from gain/loss calculations.
 
 ### Savings goals
 
@@ -67,18 +71,27 @@ Named savings targets with progress tracking:
 
 ### Net worth summary
 
-A donut pie chart at the top of the Den tab summarizes total worth:
+Three visual cards appear at the top of the Den tab, followed by the detail sections below.
+
+**Metrics row** — prominent boxes showing Net worth, Total assets, Total debt, and Portfolio G/L (when cost basis is available).
+
+**Net Worth Breakdown** — donut pie chart summarising total worth by asset class:
 
 | Segment | Source |
 |---|---|
-| Loan equity | Paid-off portion of each liability (original − current balance) |
+| Equity | max(0, asset value − current balance) for equity-building accounts only |
 | Stocks | Units × current price |
 | ETFs | Units × current price |
 | Crypto | Units × current price |
+| CD / Savings | Compound interest value of CD/Savings positions |
 | Other | Units × current price |
-| Savings | Sum of current amounts across all savings goals |
+| Savings Goals | Sum of current saved amounts across all savings goals |
 
-Net worth = total assets − total liabilities. Metrics row shows total assets, total liabilities, and net worth.
+Equity-building accounts (mortgage, auto loan) carry an optional **Asset value** field. Only accounts with an asset value set contribute to the asset side of the balance sheet. Pure liabilities — student loans, personal loans — leave this blank and reduce net worth without adding an offsetting asset.
+
+Net worth = total assets − total liabilities.
+
+**Portfolio Breakdown** — a second donut pie chart showing the composition of the investment portfolio (stocks, ETFs, crypto, CD/savings, other) independently of the net worth chart.
 
 ### Price feed
 
@@ -96,6 +109,15 @@ When a provider is active, each portfolio position shows a **price ID** field �
 Click **↺ Refresh prices** in the Portfolio card to fetch all positions at once.
 
 **Security:** API keys are stored in device `localStorage` only. They are never included in cloud sync payloads and are not visible to other household members.
+
+### Performance chart
+
+A trading-style line chart showing aggregate portfolio value over time. Appears automatically when at least one stock, ETF, or crypto position is in the portfolio and a price feed is configured.
+
+- **Aggregate view** — all eligible positions are fetched in parallel and summed by date; the chart shows total portfolio value, not individual positions
+- **Range buttons** — 1M, 3M, 6M, 1Y, Since purchase
+- **Since purchase** — fetches history from the earliest purchase date across all positions; each position contributes $0 to the total before its own purchase date, so the chart reflects when assets actually entered the portfolio. Requires purchase dates to be set on positions; falls back to 1Y if none are set
+- **Auto-reload** — chart refreshes automatically after Refresh Prices completes
 
 ### Category types
 
@@ -195,7 +217,9 @@ FinanceKit is a native-only framework and is not available to web apps.
 
 ### Web app — manual entry + price feed
 
-On Open Hedgie, the user enters ticker symbols and share quantities manually. Live prices are fetched on demand via the **Price Feed** configured in Settings → Den Preview. Four providers are supported: CoinGecko (crypto, free, no key), Finnhub, Twelve Data, and Alpha Vantage. Prices update the position's `currentPrice` field and stamp `lastPriceUpdate` for staleness tracking. The snapshot model is identical to crypto tracking — point-in-time price × quantity — so history and delta comparison work the same way.
+On Open Hedgie, the user enters ticker symbols and share quantities manually. An optional **Purchase date** field anchors each position in time for the Performance chart's Since purchase range. Live prices are fetched on demand via the **Price Feed** configured in Settings → Den Preview. Four providers are supported: CoinGecko (crypto, free, no key), Finnhub, Twelve Data, and Alpha Vantage. Prices update the position's `currentPrice` field and stamp `lastPriceUpdate` for staleness tracking.
+
+**CD / Savings** positions are a special type: enter principal, APY, and deposit date instead of units and price. Current value is calculated automatically via compound interest and updated on each render — no price feed required.
 
 ### Supported holding types
 
