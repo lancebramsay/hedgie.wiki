@@ -75,7 +75,7 @@ Three visual cards appear at the top of the Den tab, followed by the detail sect
 
 **Metrics row** — prominent boxes showing Net worth, Total assets, Total debt, and Portfolio G/L (when cost basis is available).
 
-**Net Worth Breakdown** — donut pie chart summarising total worth by asset class:
+**Net Worth** — donut pie chart summarising total worth by asset class:
 
 | Segment | Source |
 |---|---|
@@ -91,7 +91,7 @@ Equity-building accounts (mortgage, auto loan) carry an optional **Asset value**
 
 Net worth = total assets − total liabilities.
 
-**Portfolio Breakdown** — a second donut pie chart showing the composition of the investment portfolio (stocks, ETFs, crypto, CD/savings, other) independently of the net worth chart.
+**Portfolio Mix** — a second donut pie chart showing the composition of the investment portfolio (stocks, ETFs, crypto, CD/savings, other) independently of the net worth chart.
 
 ### Price feed
 
@@ -115,8 +115,9 @@ Click **↺ Refresh prices** in the Portfolio card to fetch all positions at onc
 A trading-style line chart showing aggregate portfolio value over time. Appears automatically when at least one stock, ETF, or crypto position is in the portfolio and a price feed is configured.
 
 - **Aggregate view** — all eligible positions are fetched in parallel and summed by date; the chart shows total portfolio value, not individual positions
-- **Range buttons** — 1M, 3M, 6M, 1Y, Since purchase
+- **Range buttons** — 1M, 3M, 6M, 1Y, Since purchase; switching between ranges is instant after the first load — data is filtered client-side from a single cached fetch
 - **Since purchase** — fetches history from the earliest purchase date across all positions; each position contributes $0 to the total before its own purchase date, so the chart reflects when assets actually entered the portfolio. Requires purchase dates to be set on positions; falls back to 1Y if none are set
+- **Caching** — historical data is fetched once per session (or until positions or provider change) covering the maximum window needed; no extra API calls on range switches
 - **Auto-reload** — chart refreshes automatically after Refresh Prices completes
 
 ### Category types
