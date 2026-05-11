@@ -9,9 +9,9 @@ Open Hedgie stores **settings and sync state** in browser `localStorage` (displa
 **Budget data** — receipts, archives, income, expenses, vendors — lives only in browser memory during a session. It persists in one of two ways:
 
 - **Cloud sync configured** — data is pushed to your provider automatically after every change and pulled back on the next open. This is the recommended persistence path.
-- **No cloud sync** — data exists only in memory. Closing the tab without exporting a backup means it is gone permanently.
+- **No cloud sync** — data exists only in memory. Closing the tab without saving a backup means it is gone permanently.
 
-Open Hedgie shows an amber **"Not backed up"** status and a native browser warning when you attempt to close a tab with unsaved local-only data. Export a backup or configure cloud sync before closing.
+Open Hedgie shows an amber **"Not backed up"** status and a native browser warning when you attempt to close a tab with unsaved local-only data. Save a backup or configure cloud sync before closing.
 
 ---
 
@@ -21,7 +21,9 @@ All backup and export options are in **Settings → Data**. The **Export & backu
 
 ### Save local
 
-Downloads a timestamped `.json` file named `hedgie-backup-YYYY-MM-DD.json`. Save this somewhere safe — iCloud Drive, Google Drive, a USB drive.
+Downloads a timestamped `.json` file. Save this somewhere safe — iCloud Drive, Google Drive, a USB drive.
+
+Local backups are plain JSON — they are never encrypted, regardless of whether sync encryption is enabled. The file includes an HMAC signature if a shared key is configured, which is verified on restore.
 
 Open Hedgie reminds you to save a backup on the **1st of each month** via the monthly local backup reminder notification.
 
@@ -31,24 +33,21 @@ Settings → Data → **Restore local** → select your `.json` backup file.
 
 The app verifies the file is a valid Open Hedgie backup before applying it. If a shared key is configured and the backup has a signature, the signature is verified first.
 
-### Export decrypted backup
-
-Settings → Data → **Export decrypted backup** — always exports plain JSON regardless of whether encryption is enabled. Use this when:
-- You need a readable backup from an encrypted sync setup
-- You're migrating to a new device or browser
-- You want to archive data outside of Open Hedgie
-
 ---
 
 ## Export
 
-### Export CSV
+### Export receipts CSV
 
-Downloads current receipts as a `.csv` file. Settings → Data → **Export CSV**.
+Downloads the currently selected month's receipts as a `.csv` file. Settings → Data → **Export receipts CSV**.
+
+### Export budget CSV
+
+Downloads your budget plan (income, categories, expense lines, frequencies) as a `.csv` file. Settings → Data → **Export budget CSV**.
 
 ### Copy for Sheets
 
-Copies tab-separated receipt data ready to paste into Google Sheets or Excel. Settings → Data → **Copy for Sheets**.
+Copies tab-separated budget plan data ready to paste into Google Sheets or Excel. Settings → Data → **Copy for Sheets**.
 
 ### Export archived receipts
 
