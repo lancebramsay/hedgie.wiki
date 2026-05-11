@@ -1,10 +1,14 @@
-﻿# Open Hedgie
+# Open Hedgie
 
-> A free, open-source household budget planner — no accounts, no subscriptions, no dependencies. One HTML file that works anywhere.
+**Hedgie is a household budget planner that belongs entirely to you.**
+
+No account. No subscription. No company holding your data. Just a single file you open in a browser — on any device, any time, fully offline if you want it to be.
+
+When you're ready for more, Hedgie connects to free services you already trust: GitHub, Dropbox, and others for cloud sync; CoinGecko, Finnhub, and more for live prices. Nothing proprietary, nothing locked in. Every feature is built on open tools that stay free.
 
 **Stable:** [hedgie.pages.dev](https://hedgie.pages.dev) — Cloudflare Pages, fully tested releases<br>
 **Pilot:** [lancebramsay.github.io/hedgie](https://lancebramsay.github.io/hedgie) — GitHub Pages, latest updates<br>
-**Current stable:** v1.8.4 | **Pilot:** v2.5.0<br>
+**Current stable:** v1.8.4 | **Pilot:** v2.5.6<br>
 **GitHub:** [github.com/lancebramsay/hedgie](https://github.com/lancebramsay/hedgie)
 
 ---
@@ -38,41 +42,55 @@ No account. No subscription. No company holding your data. Just a single file yo
 
 When you're ready for more, Hedgie connects to free services you already trust: GitHub, Dropbox, and others for cloud sync; CoinGecko, Finnhub, and more for live prices. Nothing proprietary, nothing locked in. Every feature is built on open tools that stay free.
 
-It is designed to be:
-
-- **Private** — your data never touches a third-party server unless you explicitly configure a sync provider
-- **Portable** — works in any modern browser on any device, including as an installable PWA
-- **Lightweight** — the entire app is one file under 200KB
-- **Household-ready** — multi-user receipt attribution, shared sync, and conflict resolution built in
-
 ---
 
 ## App structure
 
-Four primary tabs, accessible by tapping or swiping left/right (Den tab requires Den Preview to be enabled in Settings):
+Four primary tabs, accessible by tapping or swiping left/right:
 
 | Tab | Purpose |
 |---|---|
 | **Log receipt** | Log purchases, manage receipts, view this month's activity |
+| **Den** *(Preview)* | Liabilities, investment portfolio, savings goals, and net worth chart |
 | **Monthly report** | Budget vs actual breakdown, user attribution, Hibernation View |
 | **Budget planner** | Set income, expense lines, categories, and rainy day buffer |
-| **Den** *(Preview)* | Liabilities, investment portfolio, savings goals, and net worth chart |
 
-Settings are accessed via the **⚙ gear icon** in the bottom-right corner. Notifications via the **🔔 bell** in the top-right.
+The Den tab requires **Den Preview** to be enabled in Settings → Den.
+
+Settings are accessed via the **gear icon** in the bottom corner. Notifications via the **bell icon** in the top bar.
+
+---
+
+## Settings
+
+Settings are organized into sections:
+
+| Section | Contents |
+|---|---|
+| **Identity** | Display name, signature color, shared key, encryption |
+| **Data** | Backup, restore, export, archived receipt export, data retention |
+| **Sync** | Cloud provider, credentials, pull/push/force refresh, payload health |
+| **Den** | Den Preview toggle, price feed, API keys |
+| **Wallet** | Etherscan key, transaction import direction, auto-import, gas fees |
+| **Notifications** | Built-in notification toggles, custom rule builder |
+| **Appearance** | Dark mode, dark mode button visibility, left-hand mode |
+| **Danger zone** | Targeted clears (receipts, vendor memory, Den data) and full resets |
 
 ---
 
 ## Den Preview
 
-An optional **Den Preview** toggle in Settings unlocks the full **Den tab** for tracking long-term assets and liabilities alongside the monthly budget:
+An optional **Den Preview** toggle in Settings → Den unlocks the full **Den tab**:
 
 - **Liabilities** — loan, credit, lease, and other financing accounts with balance, interest rate, payoff estimate, and budget line linking
-- **Portfolio** — stock, ETF, crypto, and other investment positions with units, cost basis, current price, and gain/loss
-- **Savings goals** — named targets with progress bar, remaining balance, and budget line link
-- **Net worth summary** — donut pie chart breaking down asset classes; total assets, liabilities, and net worth
-- **Live price feed** — optional price API for current stock and crypto prices (CoinGecko, Finnhub, Twelve Data, Alpha Vantage)
-- **Category types** — assign each category as Expense, Savings, or Investment; affects income remaining and notifications
+- **Portfolio** — stock, ETF, crypto, CD/Savings, and other investment positions with units, cost basis, current price, and gain/loss
+- **Performance chart** — aggregate portfolio value over 1D / 1W / 1M / 3M / 6M / 1Y; purchase-date-aware
+- **Savings goals** — named targets with progress bar and budget line link
+- **Net worth summary** — donut pie chart; total assets, liabilities, and net worth
+- **Live price feed** — CoinGecko (free), Finnhub, Twelve Data, Alpha Vantage
+- **Wallet balances** — connect a public 0x address or browser wallet; pulls ETH, POL, USDC, USDT, and DAI across Ethereum, Arbitrum, Base, and Polygon
+- **Transaction import** — Etherscan API key optional; fetches transaction history into a review queue before logging as receipts
 
-All Den data is stored and synced immediately in the shared schema. The native Hedgie app will read it natively without requiring users to retag anything.
+All Den data is stored and synced in the shared payload immediately — no retagging needed when future phases arrive.
 
 → [[Den]] for full documentation
