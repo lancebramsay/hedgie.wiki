@@ -135,50 +135,53 @@ Assign each category a type — Expense, Savings, or Investment — to affect bu
 
 ## Wallet asset tracking
 
-When a wallet is connected for Den unlock, Den can read the wallet's on-chain balances and surface them alongside the household budget — entirely read-only. No transactions, no approvals, no signing beyond what NFT verification already requires.
+The **Wallet** card at the bottom of the Den tab reads on-chain balances for any public 0x address — entirely read-only. No transactions, no approvals, no signing.
+
+### Connecting a wallet
+
+Two options:
+
+- **Paste address** — type or paste any public 0x address directly into the address field. Works on all browsers including iOS Safari.
+- **Connect** button — auto-fills the address from MetaMask, Brave Wallet, Coinbase Wallet, or any EIP-1193 compatible browser extension. Only shown when a wallet provider is detected. Shares the public address only — no signing is requested.
+
+### Supported chains
+
+Balances are tracked independently per chain. The same wallet address is read on each enabled chain and each (chain, token) pair is stored separately — ETH on Arbitrum and ETH on Ethereum appear as distinct entries.
+
+| Chain | Native token | USDC | USDT | DAI |
+|---|---|---|---|---|
+| Ethereum | ETH | ✓ | ✓ | ✓ |
+| Arbitrum | ETH | ✓ | ✓ | ✓ |
+| Base | ETH | ✓ | — | ✓ |
+| Polygon | POL | ✓ | ✓ | ✓ |
+
+Each chain can be toggled on or off independently. Chains are queried in parallel; a single chain failing does not block others.
 
 ### Supported assets
 
-| Asset | Type | Display |
+| Asset | Chains | Fiat value |
 |---|---|---|
-| **ETH** | Native currency | Balance + fiat equivalent via CoinGecko |
-| **USDC** | Stablecoin | Balance + fiat equivalent (pegged to $1.00) |
-| **USDT** | Stablecoin | Balance + fiat equivalent (pegged to $1.00) |
-| **DAI** | Stablecoin | Balance + fiat equivalent (pegged to $1.00) |
-| **`$HEDGE`** | Participation token | Token quantity only — no fiat price attached |
+| **ETH** | Ethereum, Arbitrum, Base | Live price via CoinGecko |
+| **POL** | Polygon (native) | Live price via CoinGecko (`matic-network`) |
+| **USDC** | All four chains | Pegged $1.00 |
+| **USDT** | Ethereum, Arbitrum, Polygon | Pegged $1.00 |
+| **DAI** | All four chains | Pegged $1.00 |
 
-Fiat conversion for ETH uses the **CoinGecko API** (free tier). Stablecoins are displayed at face value. `$HEDGE` is a measure of community participation, not a financial asset — it is shown as a raw balance with no price attached.
+Uses the CoinGecko demo API key if configured (Settings → Price Feed) for ETH and POL prices.
 
-Additional ERC-20 tokens can be added by entering a contract address, giving households flexibility to track other holdings relevant to their financial picture.
+### Display
 
-### Integration with Den features
+Balances are grouped by token symbol with a per-chain breakdown beneath each. When a token is held on multiple chains, the per-chain rows show individual balances and the token header shows the combined fiat total. Zero balances are omitted. A staleness indicator appears when balances are more than 4 hours old.
 
-Wallet balances map onto the existing category type system and inform Den planning features:
+### Net Worth integration
 
-| Asset | Category type | How Den uses it |
-|---|---|---|
-| ETH | Investment | Tracked as a portfolio holding; feeds surplus allocation suggestions |
-| USDC / USDT / DAI | Savings | Liquid on-chain savings visible alongside bank-account budget remaining |
-| `$HEDGE` | — | Community standing shown in context; not included in budget calculations |
+- Wallet crypto (ETH, POL) → **Wallet crypto** segment in the Net Worth pie
+- Wallet stablecoins (USDC, USDT, DAI) → **Stablecoins** segment in the Net Worth pie
+- Both contribute to Total assets and Net worth metrics
 
-**Savings goals** — goals can be denominated in crypto. "Hold 0.5 ETH by September" tracks live progress against the wallet balance automatically.
+### Data
 
-**Surplus allocation** — monthly budget surplus can be tagged for crypto purchases. Den tracks the intention; the user executes the trade independently.
-
-**Liquid runway** — stablecoin balances contribute to a household's total liquid position, giving a more complete picture of financial cushion than bank balance alone.
-
-### Sync behaviour
-
-On each sync, the app:
-
-1. Queries live balances from the chain for all tracked assets
-2. Compares them to the most recent stored snapshot
-3. Surfaces a delta summary — "ETH +0.12 · USDC unchanged · $HEDGE +312"
-4. Writes the new snapshot into the sync payload
-
-Snapshots accumulate over time, building a balance history the same way receipts build a spending history. Each snapshot is small — a timestamp plus one entry per tracked asset — so even a year of weekly syncs adds only a few KB to the payload. Old snapshots are pruned by the same auto-prune retention window that applies to archived receipts.
-
-Fiat values from CoinGecko are stored at snapshot time for ETH, creating a rudimentary price history for portfolio tracking. `$HEDGE` stores token quantity only with a null fiat field.
+Wallet address, enabled chains, and the latest balance snapshot sync across household devices via the shared payload. Balances update only when ↺ Refresh is tapped — they are not fetched automatically on sync.
 
 ### What it does not do
 
@@ -294,6 +297,9 @@ Open Hedgie already includes forward-compatible schema fields that Den will popu
 | `receipt.investmentUnits` | Receipt | Units / shares acquired in the linked portfolio purchase |
 | `expense.financeId` | Expense line | Links a planner expense to a financing account |
 | `recurringBill.financeId` | Recurring bill | Links a recurring payment to a financing account |
+| `walletAddress` | Payload `data` | Public 0x wallet address |
+| `walletChains[]` | Payload `data` | Enabled chain keys (`ethereum`, `arbitrum`, `base`, `polygon`) |
+| `walletAssets[]` | Payload `data` | Latest balance snapshot — one entry per (chain, token) pair with balance, fiat, and timestamp |
 
 Open Hedgie and the native Hedgie app share sync payloads — a household can have one member on Open Hedgie and another on the native app without data loss or retagging.
 
