@@ -32,7 +32,11 @@
 
 ## What is Open Hedgie?
 
-Open Hedgie is the open-source, web-based edition of the Hedgie budgeting tool. It runs entirely from a single `index.html` file — no server, no build step, no dependencies. Budget data is held in memory and pushed to your cloud sync provider automatically; without cloud sync, data must be exported as a local backup to survive tab closes.
+**Hedgie is a household budget planner that belongs entirely to you.**
+
+No account. No subscription. No company holding your data. Just a single file you open in a browser — on any device, any time, fully offline if you want it to be.
+
+When you're ready for more, Hedgie connects to free services you already trust: GitHub, Dropbox, and others for cloud sync; CoinGecko, Finnhub, and more for live prices. Nothing proprietary, nothing locked in. Every feature is built on open tools that stay free.
 
 It is designed to be:
 
