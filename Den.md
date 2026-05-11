@@ -183,30 +183,89 @@ Balances are grouped by token symbol with a per-chain breakdown beneath each. Wh
 
 Wallet address, enabled chains, and the latest balance snapshot sync across household devices via the shared payload. Balances update only when ↺ Refresh is tapped — they are not fetched automatically on sync.
 
+### Transaction import
+
+Add a free Etherscan API key (etherscan.io/apis — one key covers all four chains via the Etherscan V2 API) in the **Transaction import** section of the Wallet card. After tapping ↺ Refresh, transaction history is fetched automatically alongside balances.
+
+**Review queue (default)**
+
+New transactions appear in an **Import queue** inside the Wallet card, sorted newest-first. Each pending item shows:
+
+- Direction arrow — ↑ outgoing (red), ↓ incoming (green)
+- Date, chain, token amount, USD estimate (from CoinGecko historical price at the transaction date)
+- Gas fee if the transaction had one
+
+Tap **Import** to expand an inline form with editable fields:
+
+| Field | Pre-filled from |
+|---|---|
+| Date | Transaction timestamp |
+| Amount ($) | Historical USD estimate |
+| Vendor | Symbol + chain (e.g. `ETH (ethereum)`) |
+| Category | Empty (select from your category list) |
+| Note | Empty |
+
+Tap **Log receipt** to confirm. The receipt is added immediately. **Dismiss** marks the transaction as skipped.
+
+**Auto-import mode**
+
+Toggle **Auto-import on sync** in the Wallet card to skip the review queue. New transactions are logged directly as uncategorized receipts and can be edited from the receipt list.
+
+**Import options**
+
+| Option | Default | Description |
+|---|---|---|
+| Direction | Outgoing | Filter transactions to import: Outgoing, Incoming, or Both |
+| Include gas fees | Off | Log a separate ETH Gas receipt for the network fee on each transaction |
+
+**Historical price lookup**
+
+USD estimates use CoinGecko's `/coins/{id}/history` endpoint for the transaction date. ETH and POL use live CoinGecko market data; USDC, USDT, and DAI are fixed at $1.00. Unknown tokens show $0 and can be edited before import. Prices are cached in session memory to avoid redundant API calls.
+
+**Deduplication and pruning**
+
+Transactions are deduplicated by `chain + hash`. Once a transaction appears in the queue (any status), it is never added again even after subsequent refreshes. Dismissed and imported entries older than 90 days are pruned automatically on the next activity fetch.
+
 ### What it does not do
 
 - Initiate any transaction or move any funds
-- Display a price for `$HEDGE`
 - Access any asset the wallet has not explicitly been queried for
 
 ### Schema additions
 
 | Field | Location | Purpose |
 |---|---|---|
-| `walletTrackedAssets[]` | Payload `data` | User-configured list of tracked assets (contract address, symbol, label, category type) |
-| `walletSnapshots[]` | Payload `data` | Timestamped balance snapshots — one entry per sync; each snapshot contains per-asset balance and fiat value (null for `$HEDGE`) |
-| `cryptoGoals[]` | Payload `data` | Savings goals denominated in crypto (asset, target amount, target date) |
+| `walletAddress` | Payload `data` | Public 0x wallet address |
+| `walletChains[]` | Payload `data` | List of enabled chain names (`ethereum`, `arbitrum`, `base`, `polygon`) |
+| `walletAssets[]` | Payload `data` | Latest on-chain balance snapshot — one entry per (chain, token) pair |
+| `walletPendingTxs[]` | Payload `data` | Transaction import queue — pending, imported, and dismissed entries |
 
-Example snapshot entry:
+`walletAssets` entry shape:
+
+```json
+{ "chain": "ethereum", "symbol": "ETH", "balance": 0.38, "fiat": 1240.50, "ts": 1746273600 }
+```
+
+`walletPendingTxs` entry shape:
 
 ```json
 {
-  "ts": 1746273600,
-  "assets": [
-    { "symbol": "ETH",   "balance": "0.38", "fiat": 1240.50 },
-    { "symbol": "USDC",  "balance": "500.00", "fiat": 500.00 },
-    { "symbol": "HEDGE", "balance": "847",  "fiat": null }
-  ]
+  "id": "abc123",
+  "chain": "ethereum",
+  "hash": "0xabc…",
+  "date": "2025-01-15",
+  "ts": 1736985600,
+  "from": "0xSender",
+  "to": "0xRecipient",
+  "sym": "ETH",
+  "tokenAmt": 0.05,
+  "usdEst": 95.20,
+  "direction": "out",
+  "gasEth": 0.00021,
+  "gasUsdEst": 0.3992,
+  "status": "pending",
+  "cgId": "ethereum",
+  "importedReceiptId": null
 }
 ```
 
